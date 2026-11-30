@@ -12,7 +12,7 @@
       --reborn-red: #C30D23;
       --focus-gray: #BFC0C0;
       --deep-bg: #0D1117;
-      --panel-bg: rgba(22, 27, 34, 0.95);
+      --panel-bg: rgba(22, 27, 34, 0.96);
       --card-bg: #161B22;
       --border-color: rgba(191, 192, 192, 0.28);
       --text-main: #FFFFFF;
@@ -28,14 +28,13 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      user-select: none;
-      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       background-color: var(--deep-bg);
       color: var(--text-main);
-      font-family: 'Noto Sans TC', sans-serif;
+      font-family: 'Noto Sans TC', "Microsoft JhengHei", sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -75,7 +74,7 @@
       left: 0;
       width: 100%;
       height: 70px;
-      background: rgba(13, 17, 23, 0.92);
+      background: rgba(13, 17, 23, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-color);
       display: flex;
@@ -95,6 +94,7 @@
       height: 14px;
       background: var(--reborn-red);
       box-shadow: 0 0 12px var(--reborn-red);
+      flex-shrink: 0;
     }
     .brand-title {
       font-size: 13px;
@@ -102,6 +102,17 @@
       letter-spacing: 2px;
       color: var(--focus-gray);
       text-transform: uppercase;
+    }
+    .hud-user-badge {
+      display: none;
+      font-size: 12px;
+      color: var(--neon-cyan);
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 6px;
+      white-space: nowrap;
     }
 
     /* 右上方：PATIENT VITAL SIGNS */
@@ -116,7 +127,7 @@
       align-items: center;
       gap: 6px;
       font-family: 'Chakra Petch', monospace;
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 1.5px;
       font-weight: 700;
       color: var(--focus-gray);
@@ -140,11 +151,11 @@
       50% { opacity: 0.3; }
     }
 
-    /* 容器架構 */
+    /* 容器架構 (電腦/平板/手機響應式) */
     main.game-container {
       width: 100%;
       max-width: 860px;
-      margin-top: 80px;
+      margin-top: 84px;
       margin-bottom: 30px;
       padding: 16px;
       display: flex;
@@ -175,16 +186,16 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 首頁標題（單行縮小不折行） */
+    /* 首頁標題 */
     .hero-title {
       font-size: clamp(19px, 3.8vw, 32px);
       font-weight: 900;
       letter-spacing: 1.5px;
-      white-space: nowrap;
       text-align: center;
       color: #FFFFFF;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      line-height: 1.3;
     }
     .hero-subtitle {
       font-size: 15px;
@@ -197,7 +208,126 @@
       font-weight: 700;
       letter-spacing: 4px;
       color: var(--reborn-red);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    /* 首頁模式切換與考前報到表單 */
+    .mode-switch-tabs {
+      display: flex;
+      width: 100%;
+      max-width: 520px;
+      background: #0D1117;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 4px;
+      margin-bottom: 18px;
+      gap: 4px;
+    }
+    .mode-tab-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--focus-gray);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .mode-tab-btn.active {
+      background: var(--reborn-red);
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px var(--glow-red);
+    }
+
+    .registration-box {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(13, 17, 23, 0.75);
+      border: 1px solid rgba(191, 192, 192, 0.25);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+    .reg-header {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .reg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+    .form-group label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--focus-gray);
+    }
+    .form-group label .req {
+      color: var(--reborn-red);
+      margin-left: 2px;
+    }
+    .form-input {
+      width: 100%;
+      background: #1C2128;
+      border: 1px solid rgba(191, 192, 192, 0.3);
+      border-radius: 6px;
+      padding: 10px 12px;
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .form-input:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.2);
+    }
+    .form-input.error {
+      border-color: var(--reborn-red);
+      box-shadow: 0 0 0 2px rgba(195, 13, 35, 0.25);
+    }
+    .reg-error-msg {
+      display: none;
+      color: #FCA5A5;
+      background: rgba(195, 13, 35, 0.18);
+      border: 1px solid var(--reborn-red);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .quick-mode-notice {
+      display: none;
+      width: 100%;
+      max-width: 520px;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      font-size: 13.5px;
+      color: #E0F2FE;
+      line-height: 1.6;
+      text-align: center;
     }
 
     /* 按鈕樣式 */
@@ -205,7 +335,7 @@
       background: var(--reborn-red);
       color: #FFFFFF;
       border: none;
-      padding: 13px 40px;
+      padding: 13px 36px;
       font-size: 16px;
       font-weight: 700;
       border-radius: 6px;
@@ -218,6 +348,7 @@
       justify-content: center;
       gap: 8px;
       text-decoration: none;
+      font-family: inherit;
     }
     .btn-primary:hover {
       background: #E0102B;
@@ -225,25 +356,27 @@
       box-shadow: 0 8px 25px rgba(224, 16, 43, 0.8);
     }
     .btn-secondary {
-      background: transparent;
-      color: var(--focus-gray);
+      background: #1C2128;
+      color: #FFFFFF;
       border: 1px solid var(--focus-gray);
-      padding: 12px 32px;
+      padding: 12px 24px;
       font-size: 15px;
       font-weight: 700;
       border-radius: 6px;
       cursor: pointer;
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
       transition: all 0.2s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       text-decoration: none;
+      font-family: inherit;
     }
     .btn-secondary:hover {
-      color: #FFFFFF;
-      border-color: #FFFFFF;
-      background: rgba(191, 192, 192, 0.1);
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      background: rgba(0, 229, 255, 0.08);
     }
 
     /* LINE 官方標準綠按鈕 */
@@ -251,8 +384,8 @@
       background-color: var(--line-green);
       color: #FFFFFF;
       border: none;
-      padding: 14px 32px;
-      font-size: 15.5px;
+      padding: 13px 24px;
+      font-size: 15px;
       font-weight: 800;
       border-radius: 8px;
       cursor: pointer;
@@ -294,8 +427,8 @@
     }
     .patient-vitals-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
       margin: 14px 0;
     }
     .vital-stat {
@@ -321,15 +454,32 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       border-bottom: 1px solid var(--border-color);
       padding-bottom: 12px;
       margin-bottom: 18px;
+    }
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .q-step {
       font-family: 'Chakra Petch', monospace;
       font-size: 14px;
       font-weight: 700;
       color: var(--focus-gray);
+    }
+    .q-domain-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: rgba(195, 13, 35, 0.18);
+      border: 1px solid rgba(195, 13, 35, 0.55);
+      color: #FECACA;
     }
     .timer-badge {
       display: flex;
@@ -355,7 +505,7 @@
       position: relative;
     }
     .machine-img-frame {
-      width: 180px;
+      width: 170px;
       max-width: 60%;
       position: relative;
       display: flex;
@@ -367,17 +517,16 @@
       border: 1px solid rgba(191, 192, 192, 0.2);
       transition: all 0.3s;
     }
-    /* 點選熱區模式微幅擴大 */
     .machine-img-frame.interactive-pump-mode {
-      width: 250px;
-      max-width: 86%;
+      width: 260px;
+      max-width: 88%;
       border-color: var(--neon-cyan);
       box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
     }
     .machine-img-frame img, .machine-img-frame svg {
       width: 100%;
       height: auto;
-      max-height: 240px;
+      max-height: 220px;
       object-fit: contain;
       display: block;
       filter: drop-shadow(0 4px 10px rgba(0,0,0,0.7));
@@ -411,7 +560,7 @@
       100% { filter: drop-shadow(0 0 22px rgba(255, 20, 50, 1)) brightness(1.2); }
     }
 
-    /* 四個泵浦熱區覆蓋層（垂直向上微調約 0.25 公分後） */
+    /* 四個泵浦熱區覆蓋層 */
     .pump-hotspots-layer {
       position: absolute;
       inset: 0;
@@ -424,7 +573,7 @@
     .pump-btn-hotspot {
       position: absolute;
       border-radius: 6px;
-      border: 2px dashed rgba(191, 192, 192, 0.8);
+      border: 2px dashed rgba(191, 192, 192, 0.85);
       background: rgba(255, 255, 255, 0.08);
       cursor: pointer;
       display: flex;
@@ -432,8 +581,10 @@
       justify-content: center;
       transition: all 0.2s;
       animation: hotspotBreathe 2s infinite ease-in-out;
+      min-width: 36px;
+      min-height: 36px;
     }
-    .pump-btn-hotspot:hover {
+    .pump-btn-hotspot:hover, .pump-btn-hotspot:active {
       border-color: var(--neon-cyan);
       border-style: solid;
       background: rgba(0, 229, 255, 0.28);
@@ -441,8 +592,8 @@
       box-shadow: 0 0 16px var(--neon-cyan);
     }
     @keyframes hotspotBreathe {
-      0%, 100% { opacity: 0.55; transform: scale(0.97); }
-      50% { opacity: 0.95; transform: scale(1.03); }
+      0%, 100% { opacity: 0.6; transform: scale(0.97); }
+      50% { opacity: 0.98; transform: scale(1.03); }
     }
     .pump-btn-hotspot.correct-hit {
       border-color: var(--success-green) !important;
@@ -477,7 +628,7 @@
     .alarm-headline {
       display: none;
       color: var(--reborn-red);
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
       letter-spacing: 2px;
       margin-bottom: 10px;
@@ -493,9 +644,10 @@
       font-size: 17px;
       font-weight: 700;
       line-height: 1.6;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       text-align: left;
       color: #FFFFFF;
+      white-space: pre-line;
     }
 
     /* 選擇題選項 */
@@ -511,7 +663,7 @@
       color: #FFFFFF;
       border: 1px solid rgba(191, 192, 192, 0.25);
       border-radius: 8px;
-      padding: 14px 18px;
+      padding: 14px 16px;
       font-size: 15px;
       font-weight: 500;
       text-align: left;
@@ -520,6 +672,8 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      font-family: inherit;
+      line-height: 1.45;
     }
     .option-btn:hover:not(:disabled) {
       border-color: var(--reborn-red);
@@ -546,25 +700,25 @@
       background: #10141A;
       border: 1px dashed var(--focus-gray);
       border-radius: 8px;
-      padding: 22px 14px;
+      padding: 20px 12px;
       margin-bottom: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
     .pipeline-flow {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       width: 100%;
     }
     .pipe-node {
       background: #1C2128;
       border: 1px solid var(--border-color);
-      padding: 7px 11px;
+      padding: 7px 10px;
       border-radius: 4px;
       font-size: 13px;
       font-weight: 700;
@@ -576,20 +730,22 @@
       font-weight: 700;
     }
     .drop-slot {
-      min-width: 90px;
-      height: 38px;
+      min-width: 92px;
+      height: 40px;
       border: 2px dashed #6B7280;
       border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.03);
       transition: all 0.2s;
       cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
     }
     .drop-slot.hovered {
       border-color: var(--neon-cyan);
-      background: rgba(0, 229, 255, 0.1);
+      background: rgba(0, 229, 255, 0.12);
     }
     .drop-slot.filled {
       border-style: solid;
@@ -604,7 +760,7 @@
       min-height: 48px;
     }
     .drag-item {
-      padding: 9px 18px;
+      padding: 10px 18px;
       border-radius: 6px;
       font-size: 14px;
       font-weight: 700;
@@ -668,42 +824,274 @@
       font-size: 13px;
     }
 
-    /* 結算頁面 */
+    /* ================= 結算頁面擴充排版 ================= */
+    .result-hero-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 18px;
+      width: 100%;
+    }
     .result-status-symbol {
-      font-size: 60px;
+      font-size: 56px;
       line-height: 1;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       filter: drop-shadow(0 0 16px rgba(255,255,255,0.2));
     }
     .result-grade-title {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 900;
       letter-spacing: 2px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .result-vital-score {
       font-family: 'Chakra Petch', monospace;
-      font-size: 18px;
+      font-size: 17px;
       color: var(--focus-gray);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .result-reward-notice {
-      background: rgba(0, 230, 118, 0.1);
+      background: rgba(0, 230, 118, 0.12);
       border: 1px solid var(--success-green);
       color: #A7F3D0;
-      padding: 9px 16px;
+      padding: 8px 16px;
       border-radius: 6px;
       font-size: 13.5px;
       font-weight: 700;
-      margin-bottom: 24px;
+      margin-top: 6px;
       text-align: center;
     }
-    .result-actions {
+
+    /* 數位考核憑證卡 */
+    .cert-card {
+      width: 100%;
+      background: linear-gradient(145deg, #161B22 0%, #0D1117 100%);
+      border: 1.5px solid rgba(191, 192, 192, 0.4);
+      border-top: 4px solid var(--reborn-red);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cert-watermark {
+      position: absolute;
+      right: 12px;
+      bottom: 8px;
+      font-size: 38px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.03);
+      letter-spacing: 3px;
+      pointer-events: none;
+      user-select: none;
+    }
+    .cert-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px dashed rgba(191, 192, 192, 0.25);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .cert-badge-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cert-attempt-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--neon-cyan);
+    }
+    .cert-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 16px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+    .cert-field {
       display: flex;
       flex-direction: column;
+      gap: 2px;
+    }
+    .cert-field span {
+      font-size: 11.5px;
+      color: var(--focus-gray);
+    }
+    .cert-field strong {
+      color: #FFFFFF;
+      font-weight: 700;
+      word-break: break-all;
+    }
+    .cert-footer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(191, 192, 192, 0.15);
+      font-size: 12px;
+      color: var(--focus-gray);
+      font-family: 'Chakra Petch', 'Noto Sans TC', monospace;
+    }
+    .sync-status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* 四大臨床能力構面拆解 */
+    .domain-analysis-box {
       width: 100%;
-      max-width: 360px;
+      background: rgba(13, 17, 23, 0.7);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .section-sub-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
+    }
+    .domain-item-card {
+      background: #1C2128;
+      border: 1px solid rgba(191, 192, 192, 0.2);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .domain-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .domain-bar-track {
+      width: 100%;
+      height: 8px;
+      background: #0D1117;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .domain-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+    .weakness-prescription {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(255, 214, 0, 0.08);
+      border: 1px solid rgba(255, 214, 0, 0.4);
+      font-size: 13.5px;
+      color: #FEF08A;
+      line-height: 1.55;
+    }
+
+    /* 錯題回顧清單 */
+    .wrong-review-box {
+      width: 100%;
+      background: rgba(195, 13, 35, 0.06);
+      border: 1px solid rgba(195, 13, 35, 0.35);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    .wrong-item-card {
+      background: #161B22;
+      border-left: 3px solid var(--reborn-red);
+      border-radius: 0 6px 6px 0;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .wrong-item-card:last-child {
+      margin-bottom: 0;
+    }
+    .wrong-item-domain {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #FCA5A5;
+      background: rgba(195, 13, 35, 0.2);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .wrong-item-q {
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+    .wrong-item-ans {
+      color: #A7F3D0;
+      font-size: 13px;
+    }
+
+    /* 結算底部行動按鈕列 */
+    .result-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      width: 100%;
+      gap: 12px;
+    }
+    .result-actions-grid .full-span {
+      grid-column: span 2;
+    }
+
+    /* 主管匯出 Modal */
+    .admin-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .admin-modal-backdrop.open {
+      display: flex;
+    }
+    .admin-modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #161B22;
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--neon-cyan);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
     }
 
     /* 頁尾版權與音效切換 */
@@ -717,31 +1105,49 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       border-top: 1px solid rgba(191, 192, 192, 0.1);
       z-index: 10;
+    }
+    .footer-brand-trigger {
+      cursor: pointer;
+      user-select: none;
     }
     .btn-sound-toggle {
       background: #1C2128;
       border: 1px solid rgba(191, 192, 192, 0.3);
       color: #FFF;
-      padding: 4px 10px;
+      padding: 6px 12px;
       border-radius: 4px;
       font-size: 12px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      font-family: inherit;
     }
     .btn-sound-toggle:hover {
       background: #2D333B;
     }
 
-    @media (max-width: 640px) {
-      header.hud-bar { padding: 0 16px; height: 64px; }
-      .screen-card { padding: 22px 14px; }
+    /* ================= 手機與平板響應式微調 ================= */
+    @media (max-width: 680px) {
+      header.hud-bar { padding: 0 14px; height: 64px; }
+      .brand-title { font-size: 12px; letter-spacing: 1px; }
+      .hud-user-badge { display: none !important; }
+      .vitals-ascii { font-size: 12.5px; letter-spacing: 1px; }
+      main.game-container { margin-top: 74px; padding: 12px; }
+      .screen-card { padding: 22px 16px; }
+      .reg-grid { grid-template-columns: 1fr; }
+      .domain-grid { grid-template-columns: 1fr; }
+      .cert-info-grid { grid-template-columns: 1fr; }
+      .result-actions-grid { grid-template-columns: 1fr; }
+      .result-actions-grid .full-span { grid-column: span 1; }
       .question-prompt { font-size: 15.5px; }
       .machine-img-frame { width: 145px; }
-      .machine-img-frame.interactive-pump-mode { width: 230px; }
+      .machine-img-frame.interactive-pump-mode { width: 245px; }
+      .btn-primary, .btn-secondary, .btn-line-official { width: 100%; }
     }
   </style>
 </head>
@@ -755,6 +1161,7 @@
     <div class="brand-mark">
       <div class="brand-cube"></div>
       <div class="brand-title">英禾美生醫</div>
+      <span class="hud-user-badge" id="hudUserBadge"></span>
     </div>
     <div class="vitals-monitor" id="vitalsMonitor">
       <div class="vitals-label-row">
@@ -767,7 +1174,7 @@
   <!-- 主操作舞台 -->
   <main class="game-container">
 
-    <!-- 畫面 1: 首頁 -->
+    <!-- 畫面 1: 首頁與考前報到 -->
     <div class="screen-card active" id="screenHome">
       <h1 class="hero-title">《CRRT急診室：拆彈專家就是你！》</h1>
       <p class="hero-subtitle">透析原理 × 警報排除，你能安全撐過本次值班嗎？</p>
@@ -775,6 +1182,43 @@
 
       <div class="machine-visual-wrap">
         <div class="machine-img-frame" id="homeMachineContainer"></div>
+      </div>
+
+      <!-- 模式切換 Tab -->
+      <div class="mode-switch-tabs">
+        <button type="button" class="mode-tab-btn active" id="tabFormalExam">📋 院內在職教育考核</button>
+        <button type="button" class="mode-tab-btn" id="tabQuickDemo">⚡ 快速體驗模式（免填員編）</button>
+      </div>
+
+      <!-- 正式考核實名報到表單 -->
+      <div class="registration-box" id="formalRegBox">
+        <div class="reg-header">
+          <span>🩺 護理師報到登錄（結算將自動生成數位考核憑證）</span>
+        </div>
+        <div class="reg-grid">
+          <div class="form-group">
+            <label for="inputHospital">醫院名稱<span class="req">*</span></label>
+            <input type="text" id="inputHospital" class="form-input" placeholder="例：台大醫院 / 榮總">
+          </div>
+          <div class="form-group">
+            <label for="inputUnit">單位別<span class="req">*</span></label>
+            <input type="text" id="inputUnit" class="form-input" placeholder="例：MICU / SICU / ER">
+          </div>
+          <div class="form-group">
+            <label for="inputEmpId">員工編號<span class="req">*</span></label>
+            <input type="text" id="inputEmpId" class="form-input" placeholder="請輸入院內員工編號">
+          </div>
+          <div class="form-group">
+            <label for="inputName">護理師姓名<span class="req">*</span></label>
+            <input type="text" id="inputName" class="form-input" placeholder="請輸入真實姓名">
+          </div>
+        </div>
+        <div class="reg-error-msg" id="regErrorMsg">⚠️ 請完整填寫所有必填欄位（醫院、單位別、員工編號、姓名）後再開始挑戰！</div>
+      </div>
+
+      <!-- 快速體驗模式說明 -->
+      <div class="quick-mode-notice" id="quickModeNotice">
+        ⚡ <strong>目前為「快速體驗模式」</strong>：無需填寫醫院與員工編號即可直接模擬值班（適用醫學會展位互動；若需列入醫院在職訓練考核紀錄，請切換回「院內在職教育考核」）。
       </div>
 
       <button class="btn-primary" id="btnGoStep1">▶ 接受挑戰！</button>
@@ -786,7 +1230,7 @@
         <div class="intro-badge">STEP 1 ｜ 病人報到</div>
         <h2 style="font-size: 19px; font-weight: 700; margin-bottom: 10px;">🚨 ICU病房 08:30</h2>
         <p style="color: var(--focus-gray); font-size: 14px; line-height: 1.6;">
-          病人目前接受 <strong>CVVH</strong> 治療模式，生命體徵極需精密監控。
+          病人目前接受 <strong>CVVH</strong> 治療模式，本次考核將涵蓋 <strong>CKRT原理適應症、處方參數判斷、HF440 機器辨識、臨床警報排除</strong> 四大臨床構面（共 8 題）。
         </p>
 
         <div class="patient-vitals-grid">
@@ -819,7 +1263,10 @@
     <!-- 畫面 3: 答題主畫面 -->
     <div class="screen-card" id="screenQuiz">
       <div class="quiz-status-row">
-        <div class="q-step" id="qCurrentCounter">QUESTION 1 / 8</div>
+        <div class="q-meta-left">
+          <div class="q-step" id="qCurrentCounter">QUESTION 1 / 8</div>
+          <span class="q-domain-tag" id="qDomainBadge">CKRT原理適應症</span>
+        </div>
         <div class="timer-badge" id="timerBadge">
           <span>⏱</span>
           <span id="timerText">01:00</span>
@@ -830,7 +1277,6 @@
       <div class="machine-visual-wrap">
         <div class="alarm-headline" id="alarmHeadlineText">🚨 ALARM!</div>
         <div class="machine-img-frame" id="quizMachineFrame">
-          <!-- 圖片由 JS inject -->
           <div class="pump-hotspots-layer" id="pumpHotspotsLayer">
             <!-- 1. 血液泵浦 (左上紅框) -->
             <div class="pump-btn-hotspot" id="hotspot_blood" style="left: 22.2%; top: 37.2%; width: 24%; height: 11%;" data-pump="blood">
@@ -862,7 +1308,7 @@
       <div class="drag-interactive-wrap" id="dragInteractiveContainer" style="display: none;">
         <div class="pipeline-flow" id="pipelineFlowRow"></div>
         <div class="draggable-source-area" id="dragSourceArea"></div>
-        <div style="font-size: 12.5px; color: var(--focus-gray);">（提示：可直接拖曳方塊，或點擊方塊後點選目標插槽放入）</div>
+        <div style="font-size: 12.5px; color: var(--focus-gray); text-align: center;">（提示：電腦可直接拖曳方塊；手機／平板可先點擊方塊再點擊目標插槽放入）</div>
       </div>
 
       <!-- 解答反饋卡 -->
@@ -875,19 +1321,71 @@
       <button class="btn-primary" id="btnNextQuestion" style="display: none;">下一題 ▶</button>
     </div>
 
-    <!-- 畫面 4: 結算頁面 -->
+    <!-- 畫面 4: 結算頁面（擴充版） -->
     <div class="screen-card" id="screenResult">
-      <div class="result-status-symbol" id="resSymbol">🟢</div>
-      <h2 class="result-grade-title" id="resGradeTitle">Excellent</h2>
-      <div class="result-vital-score" id="resVitalScore">最終生命值：100%</div>
-
-      <div class="result-reward-notice" id="resRewardNotice" style="display: none;">
-        🎁 結果為 🟢(綠燈) Excellent 者，可獲得精美小禮！
+      
+      <!-- 1. 頂部等級總覽 -->
+      <div class="result-hero-header">
+        <div class="result-status-symbol" id="resSymbol">🟢</div>
+        <h2 class="result-grade-title" id="resGradeTitle">Excellent</h2>
+        <div class="result-vital-score" id="resVitalScore">你的CRRT值班結果：最終生命值 100%</div>
+        <div class="result-reward-notice" id="resRewardNotice" style="display: none;">
+          🎁 結果為 🟢(綠燈) Excellent 者，可獲得精美小禮！
+        </div>
       </div>
 
-      <div class="result-actions">
-        <button class="btn-primary" id="btnRestart">🔄 再玩一次！</button>
-        <a class="btn-line-official" href="https://lihi1.me/y1VR7" target="_blank" rel="noopener noreferrer">
+      <!-- 2. 個人數位考核憑證卡 -->
+      <div class="cert-card" id="certificateCard">
+        <div class="cert-watermark">HEMOSCIEN</div>
+        <div class="cert-top-bar">
+          <div class="cert-badge-title">
+            <span style="display:inline-block;width:10px;height:10px;background:var(--reborn-red);"></span>
+            <span>英禾美生醫｜CRRT 臨床教育訓練考核憑證</span>
+          </div>
+          <span class="cert-attempt-pill" id="certAttemptBadge">第 1 次作答</span>
+        </div>
+        <div class="cert-info-grid">
+          <div class="cert-field">
+            <span>醫院 / 單位別</span>
+            <strong id="certHospUnit">-</strong>
+          </div>
+          <div class="cert-field">
+            <span>員工編號 / 姓名</span>
+            <strong id="certEmpName">-</strong>
+          </div>
+          <div class="cert-field">
+            <span>總答對題數 / 總耗時</span>
+            <strong id="certAccuracyTime">-</strong>
+          </div>
+          <div class="cert-field">
+            <span>考核判定等級</span>
+            <strong id="certGradeText">-</strong>
+          </div>
+        </div>
+        <div class="cert-footer-meta">
+          <span id="certTimestamp">完賽時間：2026-11-30 15:00:00</span>
+          <span class="sync-status-tag" id="syncStatusTag">⚪ 本機紀錄已儲存</span>
+        </div>
+      </div>
+
+      <!-- 3. 四大臨床能力構面診斷 -->
+      <div class="domain-analysis-box">
+        <div class="section-sub-title">📊 四大臨床能力構面評估</div>
+        <div class="domain-grid" id="domainGridContainer"></div>
+        <div class="weakness-prescription" id="weaknessPrescriptionBox"></div>
+      </div>
+
+      <!-- 4. 錯題回顧與臨床解析（若有錯題才顯示） -->
+      <div class="wrong-review-box" id="wrongReviewBox" style="display: none;">
+        <div class="section-sub-title" style="color: #FECACA;">🩺 錯題回顧與臨床處置解析</div>
+        <div id="wrongReviewList"></div>
+      </div>
+
+      <!-- 5. 底部行動按鈕列 -->
+      <div class="result-actions-grid">
+        <button type="button" class="btn-secondary" id="btnDownloadCert">📸 下載考核憑證圖檔</button>
+        <button type="button" class="btn-primary" id="btnRestart">🔄 再挑戰一次！</button>
+        <a class="btn-line-official full-span" href="https://lihi1.me/y1VR7" target="_blank" rel="noopener noreferrer">
           <svg style="width: 20px; height: 20px; fill: currentColor;" viewBox="0 0 24 24">
             <path d="M12 2C6.48 2 2 6.03 2 11c0 2.87 1.5 5.43 3.84 7.08.17.12.28.32.27.53l-.24 1.48c-.08.48.38.86.82.68l2.06-.85c.16-.07.35-.06.5.02.87.26 1.8.4 2.75.4 5.52 0 10-4.03 10-9s-4.48-9-10-9zm-4.7 11.5c-.41 0-.75-.34-.75-.75v-4.5c0-.41.34-.75.75-.75s.75.34.75.75v4.5c0 .41-.34.75-.75.75zm3.45 0c-.41 0-.75-.34-.75-.75v-4.5c0-.41.34-.75.75-.75s.75.34.75.75v3.75h1.5c.41 0 .75.34.75.75s-.34.75-.75.75h-2.25zm4.7 0c-.41 0-.75-.34-.75-.75v-4.5c0-.41.34-.75.75-.75s.75.34.75.75v4.5c0 .41-.34.75-.75.75zm4.7 0c-.41 0-.75-.34-.75-.75v-3.75l-1.8 3.96c-.16.36-.58.54-.95.38-.2-.09-.34-.27-.38-.48l-.02-.11v-4.5c0-.41.34-.75.75-.75s.75.34.75.75v3.75l1.8-3.96c.16-.36.58-.54.95-.38.2.09.34.27.38.48l.02.11v4.5c0 .41-.34.75-.75.75z"/>
           </svg>
@@ -898,9 +1396,25 @@
 
   </main>
 
+  <!-- 隱藏版主管匯出視窗 (連續點擊頁尾版權文字 5 下開啟) -->
+  <div class="admin-modal-backdrop" id="adminModal">
+    <div class="admin-modal-card">
+      <h3 style="font-size: 17px; font-weight: 900; color: #FFFFFF; margin-bottom: 8px;">🔐 護理主管／講師考核紀錄匯出</h3>
+      <p style="font-size: 13px; color: var(--focus-gray); line-height: 1.55; margin-bottom: 14px;">
+        請輸入管理密碼（預設密碼：<code style="color:var(--neon-cyan);">hemoscien</code>）以匯出本機瀏覽器累積的所有學員考核明細 CSV 報表。
+      </p>
+      <input type="password" id="adminPwdInput" class="form-input" placeholder="請輸入管理密碼" style="margin-bottom: 10px;">
+      <div id="adminMsgBox" style="font-size: 13px; margin-bottom: 12px; color: var(--neon-cyan);"></div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn-primary" id="btnExportCsv" style="flex:1; padding: 10px 16px; font-size: 14px;">📥 匯出 CSV 報表</button>
+        <button type="button" class="btn-secondary" id="btnCloseAdmin" style="padding: 10px 16px; font-size: 14px;">關閉</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 頁尾版權資訊與音效切換 -->
   <footer class="game-footer">
-    <div>英禾美生醫股份有限公司 版權所有</div>
+    <div class="footer-brand-trigger" id="footerCopyrightTrigger" title="英禾美生醫股份有限公司 版權所有">英禾美生醫股份有限公司 版權所有</div>
     <button class="btn-sound-toggle" id="btnSoundToggle">
       <span id="soundIcon">🔊</span>
       <span id="soundLabel">音效: 開</span>
@@ -908,6 +1422,31 @@
   </footer>
 
   <script>
+    /* =========================================================================
+       【主管端 Google 表單自動收集設定區】
+       請將您建立的 Google 表單「formResponse」網址與對應欄位 entry.ID 填入下方：
+       （若保持預設空字串，系統會自動以本機儲存模式運作，不會影響遊戲與報表匯出）
+       ========================================================================= */
+    const GOOGLE_FORM_CONFIG = {
+      enabled: false, // 填好下方網址與欄位後，請將 false 改為 true
+      formActionUrl: "", // 例："https://docs.google.com/forms/d/e/1FAIpQLSc.../formResponse"
+      fields: {
+        timestamp: "",    // 完賽時間 entry.xxxxxxxxx
+        hospital: "",     // 醫院名稱 entry.xxxxxxxxx
+        unit: "",         // 單位別 entry.xxxxxxxxx
+        empId: "",        // 員工編號 entry.xxxxxxxxx
+        name: "",         // 護理師姓名 entry.xxxxxxxxx
+        attemptCount: "", // 作答次數 entry.xxxxxxxxx
+        finalVitals: "",  // 最終生命值(%) entry.xxxxxxxxx
+        grade: "",        // 考核等級(Excellent/Good/Need Review) entry.xxxxxxxxx
+        domainScores: "", // 四大構面得分明細 entry.xxxxxxxxx
+        wrongIds: ""      // 答錯題號清單 entry.xxxxxxxxx
+      }
+    };
+
+    const ADMIN_PASSWORD = "hemoscien"; // 主管匯出本機 CSV 預設密碼
+    const LOCAL_STORAGE_KEY = "hemoscien_crrt_exam_records_v1";
+
     /* Web Audio API 醫療級音效合成系統 */
     class MedicalAudio {
       constructor() {
@@ -942,9 +1481,9 @@
         }
       }
       correct() {
-        this.beep(523.25, 0.08, 'triangle', 0.2); // C5
-        setTimeout(() => this.beep(659.25, 0.08, 'triangle', 0.2), 90); // E5
-        setTimeout(() => this.beep(783.99, 0.2, 'triangle', 0.2), 180); // G5
+        this.beep(523.25, 0.08, 'triangle', 0.2);
+        setTimeout(() => this.beep(659.25, 0.08, 'triangle', 0.2), 90);
+        setTimeout(() => this.beep(783.99, 0.2, 'triangle', 0.2), 180);
       }
       wrong() {
         this.beep(260, 0.15, 'sawtooth', 0.2);
@@ -1041,13 +1580,24 @@
     injectMachineVisual('homeMachineContainer');
     injectMachineVisual('quizMachineFrame', true);
 
-    /* 題庫設定：已擴充包含題目十一～十五 */
+    /* 四大臨床能力構面定義 */
+    const CLINICAL_DOMAINS = [
+      "CKRT原理適應症",
+      "處方參數判斷",
+      "HF440 機器辨識",
+      "臨床警報排除"
+    ];
+
+    /* 題庫設定：依四大臨床構面分類，供分層隨機抽題 */
     const RAW_QUESTION_BANK = [
+      /* 構面 1：CKRT原理適應症 (6題) */
       {
         id: 1,
+        domain: "CKRT原理適應症",
         type: 'choice',
         alarm: false,
-        prompt: "題目一：醫師希望透過「壓力差」移除水分與中分子。\n目前要執行的治療模式最適合選擇？",
+        prompt: "醫師希望透過「壓力差」移除水分與中分子。
+目前要執行的治療模式最適合選擇？",
         options: [
           { key: "A", text: "CVVHD" },
           { key: "B", text: "CVVH" },
@@ -1055,14 +1605,17 @@
           { key: "D", text: "Hemoperfusion" }
         ],
         answer: "B",
+        correctSummary: "B. CVVH（對流 Convection 原理）",
         feedbackCorrect: "正確！CVVH (Continuous Veno-Venous Hemofiltration) 主要透過對流（Convection）與跨膜壓力差有效清除水分及中分子毒素。",
         feedbackWrong: "回答錯誤。透過壓力差（對流 Convection）移除水分與中分子應選擇 CVVH；CVVHD 則是以濃度差擴散為主。"
       },
       {
         id: 2,
+        domain: "CKRT原理適應症",
         type: 'choice',
         alarm: false,
-        prompt: "題目二：醫師希望透過「濃度差」移除電解質及小分子。\n目前要執行的治療模式最適合選擇？",
+        prompt: "醫師希望透過「濃度差」移除電解質及小分子。
+目前要執行的治療模式最適合選擇？",
         options: [
           { key: "A", text: "CVVHD" },
           { key: "B", text: "CVVH" },
@@ -1070,180 +1623,13 @@
           { key: "D", text: "Hemoperfusion" }
         ],
         answer: "A",
+        correctSummary: "A. CVVHD（擴散 Diffusion 原理）",
         feedbackCorrect: "正確！CVVHD (Continuous Veno-Venous Hemodialysis) 利用透析液與血液間的濃度差擴散作用（Diffusion），最適合高效清除小分子及調節電解質。",
         feedbackWrong: "回答錯誤。利用濃度差移除電解質及小分子最佳模式為 CVVHD（擴散作用）。"
       },
       {
-        id: 3,
-        type: 'choice',
-        alarm: false,
-        prompt: "題目三：病人體重 70 kg，醫師處方劑量為 25 mL/kg/hr，此患者每小時超濾流量須設定多少 mL/hr？",
-        options: [
-          { key: "A", text: "1700 mL/hr" },
-          { key: "B", text: "1750 mL/hr" },
-          { key: "C", text: "1800 mL/hr" },
-          { key: "D", text: "1850 mL/hr" }
-        ],
-        answer: "B",
-        feedbackCorrect: "計算精準！超濾流量計算公式：70 kg × 25 mL/kg/hr = 1750 mL/hr。",
-        feedbackWrong: "計算錯誤。超濾流量計算公式為：70 kg × 25 mL/kg/hr = 1750 mL/hr。"
-      },
-      {
-        id: 4,
-        type: 'drag',
-        alarm: false,
-        prompt: "題目四：前稀釋 vs 後稀釋\n請將按鈕「前稀釋」放置至正確迴路位置：",
-        dragLabel: "🟦 Pre-dilution 前稀釋",
-        targetSlotIndex: 1,
-        extraExplanation: "HF440 自動前稀釋功能可依據濾器跨膜壓力偵測，自動計算調整前後稀釋比例。",
-        feedbackCorrect: "正確！前稀釋（Pre-dilution）於血液進入透析器（Filter）前加入，可降低血液黏滯度、預防凝血。",
-        feedbackWrong: "位置不正確。前稀釋位置應在血泵之後、進入濾器（Filter）之前！"
-      },
-      {
-        id: 5,
-        type: 'drag',
-        alarm: false,
-        prompt: "題目五：前稀釋 vs 後稀釋\n請將按鈕「後稀釋」放置至正確迴路位置：",
-        dragLabel: "🟩 Post-dilution 後稀釋",
-        targetSlotIndex: 2,
-        extraExplanation: "HF440 自動前稀釋功能可依據濾器跨膜壓力偵測，自動計算調整前後稀釋比例。",
-        feedbackCorrect: "正確！後稀釋（Post-dilution）在血液流出濾器後補充，溶質清除效率最佳。",
-        feedbackWrong: "位置不正確。後稀釋位置應在濾器（Filter）之後、回血給病人之前！"
-      },
-      {
-        id: 6,
-        type: 'choice',
-        alarm: true,
-        prompt: "「動脈負壓低於設定警戒值(引血有阻力)」，你第一個要檢查什麼？",
-        options: [
-          { key: "A", text: "動脈導管(紅端)是否折管" },
-          { key: "B", text: "濾器出入口是否有明顯血塊" },
-          { key: "C", text: "通知醫師更換導管" },
-          { key: "D", text: "結束治療更換迴路管套組" }
-        ],
-        answer: "A",
-        feedbackCorrect: "反應迅速且正確！動脈負壓過低（抽吸阻力大）首要排除前端機械性受阻，第一步務必檢查動脈端（紅端）是否有打折、夾子未開或貼壁情況。",
-        feedbackWrong: "回答錯誤。第一個動作應先檢查「動脈導管(紅端)是否折管」，排除最單純常見的外部阻力。"
-      },
-      {
-        id: 7,
-        type: 'choice',
-        alarm: true,
-        prompt: "「靜脈正壓高於設定警戒值(回血有阻力)」，你第一個要檢查什麼？",
-        options: [
-          { key: "A", text: "放寬壓力警戒值" },
-          { key: "B", text: "更換補充液" },
-          { key: "C", text: "測試病人回血端導管(藍端)順暢度" },
-          { key: "D", text: "結束治療更換迴路管套組" }
-        ],
-        answer: "C",
-        feedbackCorrect: "正確判斷！回血阻力增大時，必須先評估回血端導管（藍端）通暢度與肢體姿勢是否壓迫。切不可直接盲目放寬壓力極限。",
-        feedbackWrong: "回答錯誤。回血有阻力時切忌直接放寬壓力警報，應優先「測試病人回血端導管(藍端)順暢度」。"
-      },
-      {
-        id: 8,
-        type: 'choice',
-        alarm: true,
-        prompt: "「補充液流量過低(可能折管或夾子未打開)」，你第一個要檢查什麼？",
-        options: [
-          { key: "A", text: "降低血液流速" },
-          { key: "B", text: "確認補充液管路是否折管或夾子未開" },
-          { key: "C", text: "測試病人導管順暢度" },
-          { key: "D", text: "結束治療更換迴路管套組" }
-        ],
-        answer: "B",
-        feedbackCorrect: "處置正確！補充液流速不足常導因於管夾未鬆開或接管扭曲，第一步應迅速「確認補充液管路是否折管」。",
-        feedbackWrong: "回答錯誤。補充液流速過低時，應立即檢查補充液管路本身是否有打折折疊或夾子未開。"
-      },
-      {
-        id: 9,
-        type: 'choice',
-        alarm: true,
-        prompt: "「漏血偵測器發現可能漏血」，你第一個要檢查什麼？",
-        options: [
-          { key: "A", text: "觀察漏血偵測器內顏色是否為淡黃色" },
-          { key: "B", text: "調整血液流速" },
-          { key: "C", text: "將病室內燈光關閉" },
-          { key: "D", text: "結束治療更換迴路管套組" }
-        ],
-        answer: "A",
-        feedbackCorrect: "專業診斷！首先觀察漏血偵測槽內廢液外觀，確認是否真有破膜溶血，抑或是氣泡或黃疸引起的假性偵測。",
-        feedbackWrong: "回答錯誤。第一步應直接「觀察漏血偵測器內顏色是否為淡黃色」，分辨真性漏血或假警報。"
-      },
-      {
-        id: 10,
-        type: 'choice',
-        alarm: false,
-        prompt: "題目十：以下哪個「並非」回血（結束治療/更換管路）時機？",
-        options: [
-          { key: "A", text: "TMP：350 mmHg" },
-          { key: "B", text: "靜脈壓力：250 mmHg" },
-          { key: "C", text: "動脈壓力：250 mmHg" },
-          { key: "D", text: "療程時間達 72 hr" }
-        ],
-        answer: "C",
-        feedbackCorrect: "觀念透徹！動脈端常態為負壓抽吸引血，正常不會呈現 +250 mmHg；而 TMP>350、靜脈壓>250 或耗材達 72 小時均為明確回血警示指標！",
-        feedbackWrong: "回答錯誤。動脈端為負壓引血，因此「動脈壓力：250 mmHg」並非標準回血參考指標。"
-      },
-      /* 泵浦點選熱區題型 */
-      {
-        id: 11,
-        type: 'pump_click',
-        alarm: false,
-        prompt: "請問「補充液泵浦」位於機器的哪個位置？請直接在上方機器面板點選正確的泵浦。",
-        targetPump: 'replacement',
-        pumpName: '補充液泵浦',
-        feedbackCorrect: "正確點選！右下方的藍色泵浦為「補充液泵浦」，負責精準注入補充液以維持體液與電解質平衡。",
-        feedbackWrong: "點選錯誤！「補充液泵浦」為機器右下方的藍色泵浦。"
-      },
-      {
-        id: 12,
-        type: 'pump_click',
-        alarm: false,
-        prompt: "請問「血液泵浦」位於機器的哪個位置？請直接在上方機器面板點選正確的泵浦。",
-        targetPump: 'blood',
-        pumpName: '血液泵浦 (紅色泵浦)',
-        feedbackCorrect: "正確點選！左上方的紅色泵浦為「血液泵浦 (Blood Pump)」，負責驅動體外循環血液流速。",
-        feedbackWrong: "點選錯誤！「血液泵浦」為機器左上方的紅色泵浦。"
-      },
-      {
-        id: 13,
-        type: 'pump_click',
-        alarm: false,
-        prompt: "請問「廢液泵浦」位於機器的哪個位置？請直接在上方機器面板點選正確的泵浦。",
-        targetPump: 'effluent',
-        pumpName: '廢液泵浦 (黃色泵浦)',
-        feedbackCorrect: "正確點選！黃色泵浦為「廢液泵浦 (Effluent Pump)」，負責將超濾廢液抽引至集液袋中。",
-        feedbackWrong: "點選錯誤！「廢液泵浦」為機器左下方的黃色泵浦。"
-      },
-      {
-        id: 14,
-        type: 'pump_click',
-        alarm: false,
-        prompt: "請問「前稀釋泵浦」位於機器的哪個位置？請直接在上方機器面板點選正確的泵浦。",
-        targetPump: 'predilution',
-        pumpName: '前稀釋泵浦',
-        feedbackCorrect: "正確點選！右上方的藍色泵浦為「前稀釋泵浦」，HF440 具備自動前稀釋調節功能！",
-        feedbackWrong: "點選錯誤！「前稀釋泵浦」為機器右上方的藍色泵浦。"
-      },
-      /* 題目十一至題目十五 */
-      {
-        id: 15,
-        type: 'choice',
-        alarm: false,
-        prompt: "以下哪個「並非」使用前稀釋的優勢特性？",
-        options: [
-          { key: "A", text: "可延長濾器壽命" },
-          { key: "B", text: "延緩濾過器前壓上升速度" },
-          { key: "C", text: "可稀釋血液黏滯度" },
-          { key: "D", text: "校正血液酸鹼值，溶質清除效果更佳" }
-        ],
-        answer: "D",
-        feedbackCorrect: "正確！D. 校正血液酸鹼值，溶質清除效果更佳，此為後稀釋的優勢特性。",
-        feedbackWrong: "回答錯誤。正解為 D。前稀釋能降低血液黏稠度以延長濾器壽命，而溶質清除率最佳則是後稀釋的優勢特性。"
-      },
-      {
         id: 16,
+        domain: "CKRT原理適應症",
         type: 'choice',
         alarm: false,
         prompt: "CVVHDF模式是結合了哪兩種治療原理？",
@@ -1254,11 +1640,13 @@
           { key: "D", text: "以上皆非" }
         ],
         answer: "B",
+        correctSummary: "B. 對流 + 擴散",
         feedbackCorrect: "正確！B. 對流 + 擴散（同時結合透析液擴散清除小分子，與置換液對流清除中分子）。",
         feedbackWrong: "回答錯誤。正解為 B。CVVHDF 同時使用透析液與置換液，結合了對流(Convection)與擴散(Diffusion)。"
       },
       {
         id: 17,
+        domain: "CKRT原理適應症",
         type: 'choice',
         alarm: false,
         prompt: "CRRT主要適合哪一類患者？",
@@ -1269,11 +1657,13 @@
           { key: "D", text: "需要快速校正血液酸鹼值的患者" }
         ],
         answer: "B",
+        correctSummary: "B. 血流動力學不穩定的重症患者",
         feedbackCorrect: "正確！B. 連續性緩慢移除水分與溶質，對血流動力學的影響較小。",
         feedbackWrong: "回答錯誤。正解為 B。CRRT 最核心的適應症是血流動力學不穩定、無法耐受間歇性透析（IHD）血壓劇烈波動的重症病患。"
       },
       {
         id: 18,
+        domain: "CKRT原理適應症",
         type: 'choice',
         alarm: false,
         prompt: "CRRT與IHD最大的治療差異之一？",
@@ -1284,11 +1674,13 @@
           { key: "D", text: "IHD清除中分子效果較CRRT更佳" }
         ],
         answer: "A",
+        correctSummary: "A. CRRT是連續進行，對血流動力學影響相對較小",
         feedbackCorrect: "正確！A. CRRT是24小時連續進行，對血流動力學影響相對較小。",
         feedbackWrong: "回答錯誤。正解為 A。IHD 通常在 4 小時內快速脫水，而 CRRT 則是長時間連續進行，對重症患者血流動力學影響較小。"
       },
       {
         id: 19,
+        domain: "CKRT原理適應症",
         type: 'choice',
         alarm: false,
         prompt: "下列哪一項屬於IHD較難清除的中分子？",
@@ -1299,11 +1691,221 @@
           { key: "D", text: "Potassium" }
         ],
         answer: "C",
+        correctSummary: "C. Cytokines（發炎細胞因子）",
         feedbackCorrect: "正確！C. Cytokines，發炎細胞因子(Cytokines)屬於中分子，IHD以小分子擴散清除為主。",
         feedbackWrong: "回答錯誤。正解為 C. Cytokines。Urea、Creatinine 與 Potassium 皆屬容易透過傳統擴散透析清除的小分子；發炎細胞因子（Cytokines）則屬中分子。"
+      },
+
+      /* 構面 2：處方參數判斷 (4題) */
+      {
+        id: 3,
+        domain: "處方參數判斷",
+        type: 'choice',
+        alarm: false,
+        prompt: "病人體重 70 kg，醫師處方劑量為 25 mL/kg/hr，此患者每小時超濾流量須設定多少 mL/hr？",
+        options: [
+          { key: "A", text: "1700 mL/hr" },
+          { key: "B", text: "1750 mL/hr" },
+          { key: "C", text: "1800 mL/hr" },
+          { key: "D", text: "1850 mL/hr" }
+        ],
+        answer: "B",
+        correctSummary: "B. 1750 mL/hr（70 kg × 25 mL/kg/hr）",
+        feedbackCorrect: "計算精準！超濾流量計算公式：70 kg × 25 mL/kg/hr = 1750 mL/hr。",
+        feedbackWrong: "計算錯誤。超濾流量計算公式為：70 kg × 25 mL/kg/hr = 1750 mL/hr。"
+      },
+      {
+        id: 4,
+        domain: "處方參數判斷",
+        type: 'drag',
+        alarm: false,
+        prompt: "前稀釋 vs 後稀釋
+請將按鈕「前稀釋」放置至正確迴路位置：",
+        dragLabel: "🟦 Pre-dilution 前稀釋",
+        targetSlotIndex: 1,
+        correctSummary: "Blood Pump 之後、Filter 之前（Pre-dilution）",
+        extraExplanation: "HF440 自動前稀釋功能可依據濾器跨膜壓力偵測，自動計算調整前後稀釋比例。",
+        feedbackCorrect: "正確！前稀釋（Pre-dilution）於血液進入透析器（Filter）前加入，可降低血液黏滯度、預防凝血。",
+        feedbackWrong: "位置不正確。前稀釋位置應在血泵之後、進入濾器（Filter）之前！"
+      },
+      {
+        id: 5,
+        domain: "處方參數判斷",
+        type: 'drag',
+        alarm: false,
+        prompt: "前稀釋 vs 後稀釋
+請將按鈕「後稀釋」放置至正確迴路位置：",
+        dragLabel: "🟩 Post-dilution 後稀釋",
+        targetSlotIndex: 2,
+        correctSummary: "Filter 之後、回血給 Patient 之前（Post-dilution）",
+        extraExplanation: "HF440 自動前稀釋功能可依據濾器跨膜壓力偵測，自動計算調整前後稀釋比例。",
+        feedbackCorrect: "正確！後稀釋（Post-dilution）在血液流出濾器後補充，溶質清除效率最佳。",
+        feedbackWrong: "位置不正確。後稀釋位置應在濾器（Filter）之後、回血給病人之前！"
+      },
+      {
+        id: 15,
+        domain: "處方參數判斷",
+        type: 'choice',
+        alarm: false,
+        prompt: "以下哪個「並非」使用前稀釋的優勢特性？",
+        options: [
+          { key: "A", text: "可延長濾器壽命" },
+          { key: "B", text: "延緩濾過器前壓上升速度" },
+          { key: "C", text: "可稀釋血液黏滯度" },
+          { key: "D", text: "校正血液酸鹼值，溶質清除效果更佳" }
+        ],
+        answer: "D",
+        correctSummary: "D. 校正血液酸鹼值，溶質清除效果更佳（此為後稀釋優勢）",
+        feedbackCorrect: "正確！D. 校正血液酸鹼值，溶質清除效果更佳，此為後稀釋的優勢特性。",
+        feedbackWrong: "回答錯誤。正解為 D。前稀釋能降低血液黏稠度以延長濾器壽命，而溶質清除率最佳則是後稀釋的優勢特性。"
+      },
+
+      /* 構面 3：HF440 機器辨識 (4題) */
+      {
+        id: 11,
+        domain: "HF440 機器辨識",
+        type: 'pump_click',
+        alarm: false,
+        prompt: "請問「補充液泵浦」位於機器的哪個位置？請直接在上方機器面板點選正確的泵浦。",
+        targetPump: 'replacement',
+        pumpName: '補充液泵浦',
+        correctSummary: "機台面板右下方藍色泵浦（補充液泵浦）",
+        feedbackCorrect: "正確點選！右下方的藍色泵浦為「補充液泵浦」，負責精準注入補充液以維持體液與電解質平衡。",
+        feedbackWrong: "點選錯誤！「補充液泵浦」為機器右下方的藍色泵浦。"
+      },
+      {
+        id: 12,
+        domain: "HF440 機器辨識",
+        type: 'pump_click',
+        alarm: false,
+        prompt: "請問「血液泵浦」位於機器的哪個位置？請直接在上方機器面板點選正確的泵浦。",
+        targetPump: 'blood',
+        pumpName: '血液泵浦 (紅色泵浦)',
+        correctSummary: "機台面板左上方紅色泵浦（血液泵浦）",
+        feedbackCorrect: "正確點選！左上方的紅色泵浦為「血液泵浦 (Blood Pump)」，負責驅動體外循環血液流速。",
+        feedbackWrong: "點選錯誤！「血液泵浦」為機器左上方的紅色泵浦。"
+      },
+      {
+        id: 13,
+        domain: "HF440 機器辨識",
+        type: 'pump_click',
+        alarm: false,
+        prompt: "請問「廢液泵浦」位於機器的哪個位置？請直接在上方機器面板點選正確的泵浦。",
+        targetPump: 'effluent',
+        pumpName: '廢液泵浦 (黃色泵浦)',
+        correctSummary: "機台面板左下方黃色泵浦（廢液泵浦）",
+        feedbackCorrect: "正確點選！黃色泵浦為「廢液泵浦 (Effluent Pump)」，負責將超濾廢液抽引至集液袋中。",
+        feedbackWrong: "點選錯誤！「廢液泵浦」為機器左下方的黃色泵浦。"
+      },
+      {
+        id: 14,
+        domain: "HF440 機器辨識",
+        type: 'pump_click',
+        alarm: false,
+        prompt: "請問「前稀釋泵浦」位於機器的哪個位置？請直接在上方機器面板點選正確的泵浦。",
+        targetPump: 'predilution',
+        pumpName: '前稀釋泵浦',
+        correctSummary: "機台面板右上方藍色泵浦（前稀釋泵浦）",
+        feedbackCorrect: "正確點選！右上方的藍色泵浦為「前稀釋泵浦」，HF440 具備自動前稀釋調節功能！",
+        feedbackWrong: "點選錯誤！「前稀釋泵浦」為機器右上方的藍色泵浦。"
+      },
+
+      /* 構面 4：臨床警報排除 (5題) */
+      {
+        id: 6,
+        domain: "臨床警報排除",
+        type: 'choice',
+        alarm: true,
+        prompt: "「動脈負壓低於設定警戒值(引血有阻力)」，你第一個要檢查什麼？",
+        options: [
+          { key: "A", text: "動脈導管(紅端)是否折管" },
+          { key: "B", text: "濾器出入口是否有明顯血塊" },
+          { key: "C", text: "通知醫師更換導管" },
+          { key: "D", text: "結束治療更換迴路管套組" }
+        ],
+        answer: "A",
+        correctSummary: "A. 動脈導管(紅端)是否折管",
+        feedbackCorrect: "反應迅速且正確！動脈負壓過低（抽吸阻力大）首要排除前端機械性受阻，第一步務必檢查動脈端（紅端）是否有打折、夾子未開或貼壁情況。",
+        feedbackWrong: "回答錯誤。第一個動作應先檢查「動脈導管(紅端)是否折管」，排除最單純常見的外部阻力。"
+      },
+      {
+        id: 7,
+        domain: "臨床警報排除",
+        type: 'choice',
+        alarm: true,
+        prompt: "「靜脈正壓高於設定警戒值(回血有阻力)」，你第一個要檢查什麼？",
+        options: [
+          { key: "A", text: "放寬壓力警戒值" },
+          { key: "B", text: "更換補充液" },
+          { key: "C", text: "測試病人回血端導管(藍端)順暢度" },
+          { key: "D", text: "結束治療更換迴路管套組" }
+        ],
+        answer: "C",
+        correctSummary: "C. 測試病人回血端導管(藍端)順暢度",
+        feedbackCorrect: "正確判斷！回血阻力增大時，必須先評估回血端導管（藍端）通暢度與肢體姿勢是否壓迫。切不可直接盲目放寬壓力極限。",
+        feedbackWrong: "回答錯誤。回血有阻力時切忌直接放寬壓力警報，應優先「測試病人回血端導管(藍端)順暢度」。"
+      },
+      {
+        id: 8,
+        domain: "臨床警報排除",
+        type: 'choice',
+        alarm: true,
+        prompt: "「補充液流量過低(可能折管或夾子未打開)」，你第一個要檢查什麼？",
+        options: [
+          { key: "A", text: "降低血液流速" },
+          { key: "B", text: "確認補充液管路是否折管或夾子未開" },
+          { key: "C", text: "測試病人導管順暢度" },
+          { key: "D", text: "結束治療更換迴路管套組" }
+        ],
+        answer: "B",
+        correctSummary: "B. 確認補充液管路是否折管或夾子未開",
+        feedbackCorrect: "處置正確！補充液流速不足常導因於管夾未鬆開或接管扭曲，第一步應迅速「確認補充液管路是否折管」。",
+        feedbackWrong: "回答錯誤。補充液流速過低時，應立即檢查補充液管路本身是否有打折折疊或夾子未開。"
+      },
+      {
+        id: 9,
+        domain: "臨床警報排除",
+        type: 'choice',
+        alarm: true,
+        prompt: "「漏血偵測器發現可能漏血」，你第一個要檢查什麼？",
+        options: [
+          { key: "A", text: "觀察漏血偵測器內顏色是否為淡黃色" },
+          { key: "B", text: "調整血液流速" },
+          { key: "C", text: "將病室內燈光關閉" },
+          { key: "D", text: "結束治療更換迴路管套組" }
+        ],
+        answer: "A",
+        correctSummary: "A. 觀察漏血偵測器內顏色是否為淡黃色",
+        feedbackCorrect: "專業診斷！首先觀察漏血偵測槽內廢液外觀，確認是否真有破膜溶血，抑或是氣泡或黃疸引起的假性偵測。",
+        feedbackWrong: "回答錯誤。第一步應直接「觀察漏血偵測器內顏色是否為淡黃色」，分辨真性漏血或假警報。"
+      },
+      {
+        id: 10,
+        domain: "臨床警報排除",
+        type: 'choice',
+        alarm: false,
+        prompt: "以下哪個「並非」回血（結束治療/更換管路）時機？",
+        options: [
+          { key: "A", text: "TMP：350 mmHg" },
+          { key: "B", text: "靜脈壓力：250 mmHg" },
+          { key: "C", text: "動脈壓力：250 mmHg" },
+          { key: "D", text: "療程時間達 72 hr" }
+        ],
+        answer: "C",
+        correctSummary: "C. 動脈壓力：250 mmHg（動脈端為負壓引血）",
+        feedbackCorrect: "觀念透徹！動脈端常態為負壓抽吸引血，正常不會呈現 +250 mmHg；而 TMP>350、靜脈壓>250 或耗材達 72 小時均為明確回血警示指標！",
+        feedbackWrong: "回答錯誤。動脈端為負壓引血，因此「動脈壓力：250 mmHg」並非標準回血參考指標。"
       }
     ];
 
+    /* 狀態變數 */
+    let isQuickDemoMode = false;
+    let candidateProfile = {
+      hospital: "",
+      unit: "",
+      empId: "",
+      name: ""
+    };
     let currentVitals = 80;
     let selectedQuizList = [];
     let currentQIndex = 0;
@@ -1311,17 +1913,34 @@
     let timerInterval = null;
     let hasAnsweredCurrent = false;
     let draggedSelection = null;
+    let sessionStartTime = null;
+    let sessionAnswerLogs = []; // 記錄每題作答結果供結算分析與上傳
+    let latestResultSnapshot = null; // 供圖片下載使用
 
+    /* DOM 參照 */
     const vitalsMonitor = document.getElementById('vitalsMonitor');
     const vitalsAsciiDisplay = document.getElementById('vitalsAsciiDisplay');
     const dangerOverlay = document.getElementById('dangerOverlay');
+    const hudUserBadge = document.getElementById('hudUserBadge');
 
     const screenHome = document.getElementById('screenHome');
     const screenStep1 = document.getElementById('screenStep1');
     const screenQuiz = document.getElementById('screenQuiz');
     const screenResult = document.getElementById('screenResult');
 
+    const tabFormalExam = document.getElementById('tabFormalExam');
+    const tabQuickDemo = document.getElementById('tabQuickDemo');
+    const formalRegBox = document.getElementById('formalRegBox');
+    const quickModeNotice = document.getElementById('quickModeNotice');
+    const regErrorMsg = document.getElementById('regErrorMsg');
+
+    const inputHospital = document.getElementById('inputHospital');
+    const inputUnit = document.getElementById('inputUnit');
+    const inputEmpId = document.getElementById('inputEmpId');
+    const inputName = document.getElementById('inputName');
+
     const qCurrentCounter = document.getElementById('qCurrentCounter');
+    const qDomainBadge = document.getElementById('qDomainBadge');
     const timerBadge = document.getElementById('timerBadge');
     const timerText = document.getElementById('timerText');
     const alarmHeadlineText = document.getElementById('alarmHeadlineText');
@@ -1337,6 +1956,26 @@
     const feedbackDesc = document.getElementById('feedbackDesc');
     const btnNextQuestion = document.getElementById('btnNextQuestion');
 
+    /* 模式切換邏輯 */
+    tabFormalExam.addEventListener('click', () => {
+      isQuickDemoMode = false;
+      tabFormalExam.classList.add('active');
+      tabQuickDemo.classList.remove('active');
+      formalRegBox.style.display = 'block';
+      quickModeNotice.style.display = 'none';
+      regErrorMsg.style.display = 'none';
+    });
+
+    tabQuickDemo.addEventListener('click', () => {
+      isQuickDemoMode = true;
+      tabQuickDemo.classList.add('active');
+      tabFormalExam.classList.remove('active');
+      formalRegBox.style.display = 'none';
+      quickModeNotice.style.display = 'block';
+      regErrorMsg.style.display = 'none';
+    });
+
+    /* 生命值 HUD 更新 */
     function updateVitals(delta) {
       currentVitals = Math.min(100, Math.max(0, currentVitals + delta));
       renderVitalsDisplay();
@@ -1365,13 +2004,25 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    /* 分層隨機抽題：四大構面各隨機抽出 2 題，共 8 題 */
+    function buildStratifiedQuiz() {
+      let chosen = [];
+      CLINICAL_DOMAINS.forEach(domain => {
+        const pool = RAW_QUESTION_BANK.filter(q => q.domain === domain);
+        const shuffledPool = [...pool].sort(() => 0.5 - Math.random());
+        chosen.push(...shuffledPool.slice(0, 2));
+      });
+      // 將抽出的 8 題順序洗牌，讓測驗更自然
+      return chosen.sort(() => 0.5 - Math.random());
+    }
+
     function initGameSession() {
       currentVitals = 80;
       currentQIndex = 0;
+      sessionStartTime = Date.now();
+      sessionAnswerLogs = [];
       renderVitalsDisplay();
-
-      const shuffled = [...RAW_QUESTION_BANK].sort(() => 0.5 - Math.random());
-      selectedQuizList = shuffled.slice(0, 8);
+      selectedQuizList = buildStratifiedQuiz();
     }
 
     function startQuestionTimer() {
@@ -1408,6 +2059,7 @@
       const qData = selectedQuizList[index];
 
       qCurrentCounter.textContent = `QUESTION ${index + 1} / 8`;
+      qDomainBadge.textContent = qData.domain;
       feedbackBox.style.display = 'none';
       feedbackBox.className = 'answer-feedback-box';
       btnNextQuestion.style.display = 'none';
@@ -1457,6 +2109,18 @@
       startQuestionTimer();
     }
 
+    function recordAnswerLog(qData, isCorrect, isTimeout = false) {
+      sessionAnswerLogs.push({
+        id: qData.id,
+        domain: qData.domain,
+        prompt: qData.prompt,
+        isCorrect: isCorrect,
+        isTimeout: isTimeout,
+        correctSummary: qData.correctSummary,
+        feedbackWrong: qData.feedbackWrong
+      });
+    }
+
     function resetPumpHotspotsUI() {
       const hotspots = pumpHotspotsLayer.querySelectorAll('.pump-btn-hotspot');
       hotspots.forEach(el => {
@@ -1491,6 +2155,8 @@
         if (badge) badge.style.display = 'block';
       });
 
+      recordAnswerLog(qData, isCorrect, false);
+
       if (isCorrect) {
         audioFx.correct();
         clickedElem.classList.add('correct-hit');
@@ -1516,11 +2182,11 @@
         <div class="pipe-arrow">➔</div>
         <div class="pipe-node">Blood Pump</div>
         <div class="pipe-arrow">➔</div>
-        <div class="drop-slot" data-slot="1">☐</div>
+        <div class="drop-slot" data-slot="1">☐ 點選放置</div>
         <div class="pipe-arrow">➔</div>
         <div class="pipe-node">Filter</div>
         <div class="pipe-arrow">➔</div>
-        <div class="drop-slot" data-slot="2">☐</div>
+        <div class="drop-slot" data-slot="2">☐ 點選放置</div>
         <div class="pipe-arrow">➔</div>
         <div class="pipe-node">Patient</div>
       `;
@@ -1561,7 +2227,8 @@
         });
 
         slot.addEventListener('click', () => {
-          if (hasAnsweredCurrent || !draggedSelection) return;
+          if (hasAnsweredCurrent) return;
+          // 支援直接點擊插槽放入（即使未先點方塊，手機操作更直覺）
           const targetSlot = parseInt(slot.getAttribute('data-slot'), 10);
           evaluateDragAnswer(targetSlot, slot);
         });
@@ -1578,6 +2245,8 @@
       slotElem.textContent = (qData.id === 4 ? "前稀釋" : "後稀釋");
       slotElem.classList.add('filled');
       dragSourceArea.style.visibility = 'hidden';
+
+      recordAnswerLog(qData, isCorrect, false);
 
       if (isCorrect) {
         audioFx.correct();
@@ -1612,6 +2281,8 @@
         }
       });
 
+      recordAnswerLog(qData, isCorrect, false);
+
       if (isCorrect) {
         audioFx.correct();
         updateVitals(+5);
@@ -1633,6 +2304,8 @@
       const qData = selectedQuizList[currentQIndex];
       audioFx.wrong();
       updateVitals(-10);
+
+      recordAnswerLog(qData, false, true);
 
       if (qData.type === 'choice') {
         const allBtns = optionsContainer.querySelectorAll('.option-btn');
@@ -1686,6 +2359,88 @@
       }
     });
 
+    /* 格式化精確時間戳記 */
+    function formatDateTime(dateObj) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${dateObj.getFullYear()}-${pad(dateObj.getMonth()+1)}-${pad(dateObj.getDate())} ${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}:${pad(dateObj.getSeconds())}`;
+    }
+
+    /* 讀取與寫入本機考核紀錄 */
+    function getStoredRecords() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRecordLocally(recordObj) {
+      try {
+        const list = getStoredRecords();
+        list.push(recordObj);
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        console.warn('Local storage save failed', e);
+      }
+    }
+
+    /* 計算同一位員編的作答次數 */
+    function getAttemptNumber(empId, isDemo) {
+      if (isDemo) return 1;
+      const list = getStoredRecords();
+      const prevCount = list.filter(r => !r.isDemo && r.empId === empId).length;
+      return prevCount + 1;
+    }
+
+    /* 背景上傳至 Google 表單 */
+    function syncToGoogleForm(recordObj) {
+      const syncTag = document.getElementById('syncStatusTag');
+      if (recordObj.isDemo) {
+        syncTag.textContent = "⚡ 快速體驗模式（未列入正式考核上傳）";
+        syncTag.style.color = "var(--neon-cyan)";
+        return;
+      }
+
+      if (!GOOGLE_FORM_CONFIG.enabled || !GOOGLE_FORM_CONFIG.formActionUrl) {
+        syncTag.textContent = "✅ 本機考核紀錄已存檔（待綁定雲端表單）";
+        syncTag.style.color = "var(--success-green)";
+        return;
+      }
+
+      syncTag.textContent = "⏳ 正在同步考核成績至雲端...";
+      syncTag.style.color = "var(--warning-amber)";
+
+      const formData = new URLSearchParams();
+      const f = GOOGLE_FORM_CONFIG.fields;
+      if (f.timestamp) formData.append(f.timestamp, recordObj.timestamp);
+      if (f.hospital) formData.append(f.hospital, recordObj.hospital);
+      if (f.unit) formData.append(f.unit, recordObj.unit);
+      if (f.empId) formData.append(f.empId, recordObj.empId);
+      if (f.name) formData.append(f.name, recordObj.name);
+      if (f.attemptCount) formData.append(f.attemptCount, `第 ${recordObj.attemptCount} 次`);
+      if (f.finalVitals) formData.append(f.finalVitals, `${recordObj.finalVitals}%`);
+      if (f.grade) formData.append(f.grade, recordObj.grade);
+      if (f.domainScores) formData.append(f.domainScores, recordObj.domainSummaryText);
+      if (f.wrongIds) formData.append(f.wrongIds, recordObj.wrongIdsText);
+
+      fetch(GOOGLE_FORM_CONFIG.formActionUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formData.toString()
+      })
+      .then(() => {
+        syncTag.textContent = "☁️ 考核成績已自動上傳護理部雲端表單";
+        syncTag.style.color = "var(--success-green)";
+      })
+      .catch(() => {
+        syncTag.textContent = "⚠️ 雲端連線異常，已安全備份於本機";
+        syncTag.style.color = "var(--warning-amber)";
+      });
+    }
+
+    /* 結算畫面渲染 */
     function renderResultScreen() {
       switchScreen(screenResult);
       clearInterval(timerInterval);
@@ -1705,29 +2460,287 @@
 
       resVitalScore.textContent = `你的CRRT值班結果：最終生命值 ${currentVitals}%`;
 
+      let gradeName = "";
+      let gradeEmoji = "";
+      let gradeColor = "";
+
       if (currentVitals >= 80) {
-        resSymbol.textContent = "🟢";
-        resGradeTitle.textContent = "Excellent";
-        resGradeTitle.style.color = "var(--success-green)";
+        gradeEmoji = "🟢";
+        gradeName = "Excellent";
+        gradeColor = "var(--success-green)";
         resRewardNotice.style.display = 'block';
         audioFx.correct();
       } else if (currentVitals >= 60) {
-        resSymbol.textContent = "🟡";
-        resGradeTitle.textContent = "Good";
-        resGradeTitle.style.color = "var(--warning-amber)";
+        gradeEmoji = "🟡";
+        gradeName = "Good";
+        gradeColor = "var(--warning-amber)";
         resRewardNotice.style.display = 'none';
         audioFx.beep(600, 0.2);
       } else {
-        resSymbol.textContent = "🔴";
-        resGradeTitle.textContent = "Need Review";
-        resGradeTitle.style.color = "var(--reborn-red)";
+        gradeEmoji = "🔴";
+        gradeName = "Need Review";
+        gradeColor = "var(--reborn-red)";
         resRewardNotice.style.display = 'none';
         audioFx.wrong();
       }
+
+      resSymbol.textContent = gradeEmoji;
+      resGradeTitle.textContent = gradeName;
+      resGradeTitle.style.color = gradeColor;
+
+      // 計算作答時間與答對題數
+      const endTime = new Date();
+      const timestampStr = formatDateTime(endTime);
+      const elapsedSec = Math.max(1, Math.round((endTime.getTime() - sessionStartTime) / 1000));
+      const elapsedMin = Math.floor(elapsedSec / 60);
+      const remSec = elapsedSec % 60;
+      const durationStr = `${elapsedMin}分${remSec}秒`;
+
+      const totalAnswered = sessionAnswerLogs.length;
+      const correctCount = sessionAnswerLogs.filter(l => l.isCorrect).length;
+      const attemptNum = getAttemptNumber(candidateProfile.empId, isQuickDemoMode);
+
+      // 填入憑證卡資訊
+      document.getElementById('certAttemptBadge').textContent = isQuickDemoMode ? "快速體驗模式" : `第 ${attemptNum} 次作答`;
+      document.getElementById('certHospUnit').textContent = isQuickDemoMode ? "體驗訪客 / 未登錄單位" : `${candidateProfile.hospital} ｜ ${candidateProfile.unit}`;
+      document.getElementById('certEmpName').textContent = isQuickDemoMode ? "免填員編模式" : `${candidateProfile.empId} ｜ ${candidateProfile.name}`;
+      document.getElementById('certAccuracyTime').textContent = `${correctCount} / ${totalAnswered} 題（耗時 ${durationStr}）`;
+      
+      const certGradeEl = document.getElementById('certGradeText');
+      certGradeEl.textContent = `${gradeEmoji} ${gradeName}（生命值 ${currentVitals}%）`;
+      certGradeEl.style.color = gradeColor;
+      document.getElementById('certTimestamp').textContent = `完賽時間：${timestampStr}`;
+
+      // 計算四大臨床能力構面表現
+      const domainGridContainer = document.getElementById('domainGridContainer');
+      domainGridContainer.innerHTML = '';
+      let weakDomains = [];
+      let domainScoresSummary = [];
+
+      CLINICAL_DOMAINS.forEach(domain => {
+        const logs = sessionAnswerLogs.filter(l => l.domain === domain);
+        const total = logs.length;
+        const ok = logs.filter(l => l.isCorrect).length;
+        const pct = total > 0 ? Math.round((ok / total) * 100) : 0;
+
+        domainScoresSummary.push(`${domain}:${ok}/${total}(${pct}%)`);
+        if (pct < 100) {
+          weakDomains.push(`${domain}（${ok}/${total}題）`);
+        }
+
+        let barColor = "var(--success-green)";
+        if (pct === 50) barColor = "var(--warning-amber)";
+        if (pct < 50) barColor = "var(--reborn-red)";
+
+        const card = document.createElement('div');
+        card.className = 'domain-item-card';
+        card.innerHTML = `
+          <div class="domain-item-top">
+            <span>${domain}</span>
+            <span style="color:${barColor}; font-family:'Chakra Petch', monospace;">${ok}/${total} (${pct}%)</span>
+          </div>
+          <div class="domain-bar-track">
+            <div class="domain-bar-fill" style="width:${pct}%; background:${barColor};"></div>
+          </div>
+        `;
+        domainGridContainer.appendChild(card);
+      });
+
+      // 臨床教學處方箋提示
+      const weaknessBox = document.getElementById('weaknessPrescriptionBox');
+      if (weakDomains.length === 0) {
+        weaknessBox.style.background = "rgba(0, 230, 118, 0.08)";
+        weaknessBox.style.borderColor = "rgba(0, 230, 118, 0.4)";
+        weaknessBox.style.color = "#A7F3D0";
+        weaknessBox.innerHTML = "✅ <strong>全構面達標：</strong>四大臨床能力構面皆全數答對，具備獨立執行與排除 CRRT 臨床異常之能力！";
+      } else {
+        weaknessBox.style.background = "rgba(255, 214, 0, 0.08)";
+        weaknessBox.style.borderColor = "rgba(255, 214, 0, 0.4)";
+        weaknessBox.style.color = "#FEF08A";
+        weaknessBox.innerHTML = `⚠️ <strong>臨床個別指導建議：</strong>本次測驗於 <strong>${weakDomains.join('、')}</strong> 尚有失分，建議搭配下方錯題解析或請臨床教師（Preceptor）進行床邊複習。`;
+      }
+
+      // 錯題回顧清單
+      const wrongLogs = sessionAnswerLogs.filter(l => !l.isCorrect);
+      const wrongReviewBox = document.getElementById('wrongReviewBox');
+      const wrongReviewList = document.getElementById('wrongReviewList');
+
+      if (wrongLogs.length > 0) {
+        wrongReviewBox.style.display = 'block';
+        wrongReviewList.innerHTML = '';
+        wrongLogs.forEach(w => {
+          const item = document.createElement('div');
+          item.className = 'wrong-item-card';
+          item.innerHTML = `
+            <div class="wrong-item-domain">${w.domain}${w.isTimeout ? ' ｜ ⏱ 逾時未答' : ''}</div>
+            <div class="wrong-item-q">${w.prompt.replace(/
+/g, ' ')}</div>
+            <div class="wrong-item-ans">✔ 正確處置／觀念：${w.correctSummary}</div>
+          `;
+          wrongReviewList.appendChild(item);
+        });
+      } else {
+        wrongReviewBox.style.display = 'none';
+      }
+
+      // 整理紀錄物件並儲存 / 同步
+      const wrongIdsText = wrongLogs.length > 0 ? wrongLogs.map(w => `Q${w.id}`).join(',') : "無";
+      const recordObj = {
+        timestamp: timestampStr,
+        isDemo: isQuickDemoMode,
+        hospital: isQuickDemoMode ? "快速體驗" : candidateProfile.hospital,
+        unit: isQuickDemoMode ? "體驗模式" : candidateProfile.unit,
+        empId: isQuickDemoMode ? "DEMO" : candidateProfile.empId,
+        name: isQuickDemoMode ? "體驗訪客" : candidateProfile.name,
+        attemptCount: attemptNum,
+        finalVitals: currentVitals,
+        grade: gradeName,
+        correctCount: correctCount,
+        totalAnswered: totalAnswered,
+        durationStr: durationStr,
+        domainSummaryText: domainScoresSummary.join(' | '),
+        wrongIdsText: wrongIdsText
+      };
+
+      latestResultSnapshot = {
+        ...recordObj,
+        gradeEmoji,
+        domainBreakdown: CLINICAL_DOMAINS.map(d => {
+          const logs = sessionAnswerLogs.filter(l => l.domain === d);
+          const ok = logs.filter(l => l.isCorrect).length;
+          return { domain: d, ok, total: logs.length };
+        })
+      };
+
+      if (!isQuickDemoMode) {
+        saveRecordLocally(recordObj);
+      }
+      syncToGoogleForm(recordObj);
     }
 
+    /* 純前端 Canvas 生成高解析數位考核憑證 PNG 下載 */
+    document.getElementById('btnDownloadCert').addEventListener('click', () => {
+      if (!latestResultSnapshot) return;
+      const snap = latestResultSnapshot;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 900;
+      canvas.height = 560;
+      const ctx = canvas.getContext('2d');
+
+      // 背景
+      ctx.fillStyle = '#0D1117';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // 外框與頂部重生紅飾條
+      ctx.strokeStyle = '#BFC0C0';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+      ctx.fillStyle = '#C30D23';
+      ctx.fillRect(24, 24, canvas.width - 48, 12);
+
+      // 標題
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 26px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.fillText('英禾美生醫｜CRRT 臨床教育訓練考核憑證', 56, 86);
+
+      // 作答次數標籤
+      ctx.fillStyle = '#00E5FF';
+      ctx.font = 'bold 20px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      const attemptLabel = snap.isDemo ? '快速體驗模式' : `第 ${snap.attemptCount} 次作答`;
+      ctx.fillText(attemptLabel, 700, 86);
+
+      // 分隔線
+      ctx.strokeStyle = 'rgba(191,192,192,0.35)';
+      ctx.beginPath();
+      ctx.moveTo(56, 108);
+      ctx.lineTo(canvas.width - 56, 108);
+      ctx.stroke();
+
+      // 考生基本資料
+      ctx.fillStyle = '#BFC0C0';
+      ctx.font = '18px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.fillText(`醫院 / 單位別：${snap.hospital} ｜ ${snap.unit}`, 56, 152);
+      ctx.fillText(`員工編號 / 姓名：${snap.empId} ｜ ${snap.name}`, 56, 188);
+      ctx.fillText(`答對題數 / 耗時：${snap.correctCount} / ${snap.totalAnswered} 題（${snap.durationStr}）`, 56, 224);
+
+      // 成績等級大字
+      ctx.fillStyle = snap.finalVitals >= 80 ? '#00E676' : (snap.finalVitals >= 60 ? '#FFD600' : '#C30D23');
+      ctx.font = 'bold 30px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.fillText(`考核結果：${snap.gradeEmoji} ${snap.grade}（最終生命值 ${snap.finalVitals}%）`, 56, 282);
+
+      // 四大構面清單
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 19px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.fillText('四大臨床能力構面表現：', 56, 336);
+
+      ctx.font = '18px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      snap.domainBreakdown.forEach((d, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const x = 56 + col * 400;
+        const y = 374 + row * 38;
+        const pct = d.total > 0 ? Math.round((d.ok / d.total) * 100) : 0;
+        ctx.fillStyle = pct === 100 ? '#A7F3D0' : '#FEF08A';
+        ctx.fillText(`• ${d.domain}：${d.ok}/${d.total} (${pct}%)`, x, y);
+      });
+
+      // 底部時間戳記與防偽浮水印
+      ctx.strokeStyle = 'rgba(191,192,192,0.25)';
+      ctx.beginPath();
+      ctx.moveTo(56, 472);
+      ctx.lineTo(canvas.width - 56, 472);
+      ctx.stroke();
+
+      ctx.fillStyle = '#BFC0C0';
+      ctx.font = '16px monospace';
+      ctx.fillText(`完賽時間戳記：${snap.timestamp}`, 56, 508);
+      ctx.fillText('英禾美生醫股份有限公司 教育訓練認證', 555, 508);
+
+      // 觸發下載
+      const link = document.createElement('a');
+      const safeName = snap.isDemo ? 'Demo' : `${snap.empId}_${snap.name}`;
+      link.download = `CRRT考核憑證_${safeName}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    /* 首頁「接受挑戰！」驗證邏輯 */
     document.getElementById('btnGoStep1').addEventListener('click', () => {
       audioFx.init();
+
+      if (isQuickDemoMode) {
+        regErrorMsg.style.display = 'none';
+        hudUserBadge.style.display = 'inline-block';
+        hudUserBadge.textContent = '⚡ 快速體驗模式';
+        switchScreen(screenStep1);
+        return;
+      }
+
+      const hosp = inputHospital.value.trim();
+      const unit = inputUnit.value.trim();
+      const empId = inputEmpId.value.trim();
+      const name = inputName.value.trim();
+
+      [inputHospital, inputUnit, inputEmpId, inputName].forEach(el => el.classList.remove('error'));
+
+      let hasErr = false;
+      if (!hosp) { inputHospital.classList.add('error'); hasErr = true; }
+      if (!unit) { inputUnit.classList.add('error'); hasErr = true; }
+      if (!empId) { inputEmpId.classList.add('error'); hasErr = true; }
+      if (!name) { inputName.classList.add('error'); hasErr = true; }
+
+      if (hasErr) {
+        regErrorMsg.style.display = 'block';
+        audioFx.wrong();
+        return;
+      }
+
+      regErrorMsg.style.display = 'none';
+      candidateProfile = { hospital: hosp, unit: unit, empId: empId, name: name };
+      hudUserBadge.style.display = 'inline-block';
+      hudUserBadge.textContent = `${unit} ｜ ${name}`;
+
       switchScreen(screenStep1);
     });
 
@@ -1742,6 +2755,79 @@
       initGameSession();
       switchScreen(screenQuiz);
       renderQuestion(0);
+    });
+
+    /* ================= 隱藏版主管匯出 CSV 功能 ================= */
+    let copyrightClickCount = 0;
+    let copyrightClickTimer = null;
+    const footerTrigger = document.getElementById('footerCopyrightTrigger');
+    const adminModal = document.getElementById('adminModal');
+    const adminPwdInput = document.getElementById('adminPwdInput');
+    const adminMsgBox = document.getElementById('adminMsgBox');
+
+    footerTrigger.addEventListener('click', () => {
+      copyrightClickCount++;
+      clearTimeout(copyrightClickTimer);
+      copyrightClickTimer = setTimeout(() => { copyrightClickCount = 0; }, 2000);
+
+      if (copyrightClickCount >= 5) {
+        copyrightClickCount = 0;
+        const records = getStoredRecords();
+        adminPwdInput.value = '';
+        adminMsgBox.textContent = `目前本機共累積 ${records.length} 筆正式考核紀錄。`;
+        adminMsgBox.style.color = 'var(--neon-cyan)';
+        adminModal.classList.add('open');
+      }
+    });
+
+    document.getElementById('btnCloseAdmin').addEventListener('click', () => {
+      adminModal.classList.remove('open');
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const pwd = adminPwdInput.value.trim();
+      if (pwd !== ADMIN_PASSWORD) {
+        adminMsgBox.textContent = "❌ 密碼錯誤，無法匯出！";
+        adminMsgBox.style.color = "var(--reborn-red)";
+        return;
+      }
+
+      const records = getStoredRecords();
+      if (records.length === 0) {
+        adminMsgBox.textContent = "⚠️ 目前本機尚無任何正式考核紀錄可匯出。";
+        adminMsgBox.style.color = "var(--warning-amber)";
+        return;
+      }
+
+      // 組裝 UTF-8 BOM CSV，確保 Excel 開啟中文不亂碼
+      const headers = [
+        "完賽時間", "醫院名稱", "單位別", "員工編號", "護理師姓名",
+        "作答次數", "最終生命值(%)", "考核等級", "答對題數", "總題數",
+        "總耗時", "四大構面得分明細", "答錯題號"
+      ];
+
+      const escapeCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const rows = records.map(r => [
+        r.timestamp, r.hospital, r.unit, r.empId, r.name,
+        `第 ${r.attemptCount} 次`, `${r.finalVitals}%`, r.grade,
+        r.correctCount, r.totalAnswered, r.durationStr,
+        r.domainSummaryText, r.wrongIdsText
+      ].map(escapeCsv).join(','));
+
+      const csvContent = "﻿" + [headers.map(escapeCsv).join(','), ...rows].join("
+");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      const todayStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `英禾美CRRT在職訓練考核清冊_${todayStr}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      adminMsgBox.textContent = `✅ 已成功匯出 ${records.length} 筆考核紀錄！`;
+      adminMsgBox.style.color = "var(--success-green)";
     });
 
     renderVitalsDisplay();
