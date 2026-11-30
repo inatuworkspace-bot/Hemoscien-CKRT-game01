@@ -1596,8 +1596,7 @@
         domain: "CKRT原理適應症",
         type: 'choice',
         alarm: false,
-        prompt: "醫師希望透過「壓力差」移除水分與中分子。
-目前要執行的治療模式最適合選擇？",
+        prompt: "醫師希望透過「壓力差」移除水分與中分子。\n目前要執行的治療模式最適合選擇？",
         options: [
           { key: "A", text: "CVVHD" },
           { key: "B", text: "CVVH" },
@@ -1614,8 +1613,7 @@
         domain: "CKRT原理適應症",
         type: 'choice',
         alarm: false,
-        prompt: "醫師希望透過「濃度差」移除電解質及小分子。
-目前要執行的治療模式最適合選擇？",
+        prompt: "醫師希望透過「濃度差」移除電解質及小分子。\n目前要執行的治療模式最適合選擇？",
         options: [
           { key: "A", text: "CVVHD" },
           { key: "B", text: "CVVH" },
@@ -1719,8 +1717,7 @@
         domain: "處方參數判斷",
         type: 'drag',
         alarm: false,
-        prompt: "前稀釋 vs 後稀釋
-請將按鈕「前稀釋」放置至正確迴路位置：",
+        prompt: "前稀釋 vs 後稀釋\n請將按鈕「前稀釋」放置至正確迴路位置：",
         dragLabel: "🟦 Pre-dilution 前稀釋",
         targetSlotIndex: 1,
         correctSummary: "Blood Pump 之後、Filter 之前（Pre-dilution）",
@@ -1733,8 +1730,7 @@
         domain: "處方參數判斷",
         type: 'drag',
         alarm: false,
-        prompt: "前稀釋 vs 後稀釋
-請將按鈕「後稀釋」放置至正確迴路位置：",
+        prompt: "前稀釋 vs 後稀釋\n請將按鈕「後稀釋」放置至正確迴路位置：",
         dragLabel: "🟩 Post-dilution 後稀釋",
         targetSlotIndex: 2,
         correctSummary: "Filter 之後、回血給 Patient 之前（Post-dilution）",
@@ -2573,8 +2569,7 @@
           item.className = 'wrong-item-card';
           item.innerHTML = `
             <div class="wrong-item-domain">${w.domain}${w.isTimeout ? ' ｜ ⏱ 逾時未答' : ''}</div>
-            <div class="wrong-item-q">${w.prompt.replace(/
-/g, ' ')}</div>
+            <div class="wrong-item-q">${w.prompt.replace(/\n/g, ' ')}</div>
             <div class="wrong-item-ans">✔ 正確處置／觀念：${w.correctSummary}</div>
           `;
           wrongReviewList.appendChild(item);
@@ -2814,8 +2809,7 @@
         r.domainSummaryText, r.wrongIdsText
       ].map(escapeCsv).join(','));
 
-      const csvContent = "﻿" + [headers.map(escapeCsv).join(','), ...rows].join("
-");
+      const csvContent = "\uFEFF" + [headers.map(escapeCsv).join(','), ...rows].join("\n");
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
 
