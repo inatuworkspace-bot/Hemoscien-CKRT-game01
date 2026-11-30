@@ -1355,7 +1355,7 @@
         <h2 class="result-grade-title" id="resGradeTitle">Excellent</h2>
         <div class="result-vital-score" id="resVitalScore">你的CRRT值班結果：最終生命值 100%</div>
         <div class="result-reward-notice" id="resRewardNotice" style="display: none;">
-          🎁 結果為 🟢Excellent 者，可獲得精美小禮(實體教育訓練限定)！
+          🎁 結果為 🟢(綠燈) Excellent 者，可獲得精美小禮！
         </div>
       </div>
 
@@ -1455,19 +1455,19 @@
        （若保持預設空字串，系統會自動以本機儲存模式運作，不會影響遊戲與報表匯出）
        ========================================================================= */
     const GOOGLE_FORM_CONFIG = {
-      enabled: false, // 填好下方網址與欄位後，請將 false 改為 true
-      formActionUrl: "", // 例："https://docs.google.com/forms/d/e/1FAIpQLSc.../formResponse"
+      enabled: true,
+      formActionUrl: "https://docs.google.com/forms/d/e/1FAIpQLScXdObysNaUqRvmcaOUESuhvBj8dWlSAuFr8kHR22KQfNeb-g/formResponse",
       fields: {
-        timestamp: "",    // 完賽時間 entry.xxxxxxxxx
-        hospital: "",     // 醫院名稱 entry.xxxxxxxxx
-        unit: "",         // 單位別 entry.xxxxxxxxx
-        empId: "",        // 員工編號 entry.xxxxxxxxx
-        name: "",         // 護理師姓名 entry.xxxxxxxxx
-        attemptCount: "", // 作答次數 entry.xxxxxxxxx
-        finalVitals: "",  // 最終生命值(%) entry.xxxxxxxxx
-        grade: "",        // 考核等級(Excellent/Good/Need Review) entry.xxxxxxxxx
-        domainScores: "", // 四大構面得分明細 entry.xxxxxxxxx
-        wrongIds: ""      // 答錯題號清單 entry.xxxxxxxxx
+        timestamp: "entry.1738864545",    // 1. 完賽時間
+        hospital: "entry.101820770",      // 2. 醫院名稱
+        unit: "entry.1234719951",         // 3. 單位別
+        empId: "entry.1189045425",        // 4. 員工編號
+        name: "entry.1340528833",         // 5. 護理師姓名
+        attemptCount: "entry.512234292",  // 6. 作答次數
+        finalVitals: "entry.1900806531",  // 7. 最終生命值
+        grade: "entry.8007907",           // 8. 考核等級
+        domainScores: "entry.1541813298", // 9. 五大構面得分明細
+        wrongIds: "entry.129369142"       // 10. 答錯題號
       }
     };
 
@@ -2426,7 +2426,7 @@
       }
 
       if (!GOOGLE_FORM_CONFIG.enabled || !GOOGLE_FORM_CONFIG.formActionUrl) {
-        syncTag.textContent = "✅ 本機考核紀錄已存檔";
+        syncTag.textContent = "✅ 本機考核紀錄已存檔（待綁定雲端表單）";
         syncTag.style.color = "var(--success-green)";
         return;
       }
