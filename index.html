@@ -331,8 +331,12 @@
     }
 
     /* 按鈕樣式 */
+    .mode-switch-tabs, .registration-box, #btnGoStep1 {
+      position: relative;
+      z-index: 25;
+      pointer-events: auto;
+    }
     .btn-primary {
-      background: var(--reborn-red);
       color: #FFFFFF;
       border: none;
       padding: 13px 36px;
@@ -1016,6 +1020,27 @@
       line-height: 1.55;
     }
 
+    .radar-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .radar-svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      overflow: visible;
+    }
+    .proficiency-note {
+      font-size: 12px;
+      color: var(--focus-gray);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
     /* 錯題回顧清單 */
     .wrong-review-box {
       width: 100%;
@@ -1230,7 +1255,7 @@
         <div class="intro-badge">STEP 1 ｜ 病人報到</div>
         <h2 style="font-size: 19px; font-weight: 700; margin-bottom: 10px;">🚨 ICU病房 08:30</h2>
         <p style="color: var(--focus-gray); font-size: 14px; line-height: 1.6;">
-          病人目前接受 <strong>CVVH</strong> 治療模式，本次考核將涵蓋 <strong>CKRT原理適應症、處方參數判斷、HF440 機器辨識、臨床警報排除</strong> 四大臨床構面（共 8 題）。
+          病人目前接受 <strong>CVVH</strong> 治療模式，本次考核將涵蓋 <strong>CKRT原理適應症、處方參數判斷、HF440 機器辨識、臨床警報排除</strong> 四大專業構面與「臨床熟練度（反應時間）」（共 8 題）。
         </p>
 
         <div class="patient-vitals-grid">
@@ -1368,9 +1393,11 @@
         </div>
       </div>
 
-      <!-- 3. 四大臨床能力構面診斷 -->
+      <!-- 3. 五大臨床能力五邊形雷達圖診斷 -->
       <div class="domain-analysis-box">
-        <div class="section-sub-title">📊 四大臨床能力構面評估</div>
+        <div class="section-sub-title">🕸️ 五大臨床能力五邊形雷達圖評估</div>
+        <div class="radar-wrap" id="pentagonRadarContainer"></div>
+        <div class="proficiency-note" id="proficiencyDetailNote"></div>
         <div class="domain-grid" id="domainGridContainer"></div>
         <div class="weakness-prescription" id="weaknessPrescriptionBox"></div>
       </div>
@@ -2436,6 +2463,80 @@
       });
     }
 
+    /* 計算第五維度：臨床熟練度（依平均每題反應時間評分，並防止亂猜秒按） */
+    function computeProficiencyScore(avgSecPerQ, correctCount, totalAnswered) {
+      let speedScore = 40;
+      if (avgSecPerQ <= 12) speedScore = 100;
+      else if (avgSecPerQ <= 20) speedScore = 85;
+      else if (avgSecPerQ <= 30) speedScore = 70;
+      else if (avgSecPerQ <= 45) speedScore = 55;
+      else speedScore = 40;
+
+      const accuracyRatio = totalAnswered > 0 ? (correctCount / totalAnswered) : 0;
+      if (accuracyRatio < 0.5) {
+        speedScore = Math.min(speedScore, 60);
+      }
+      return speedScore;
+    }
+
+    /* 繪製五邊形雷達圖 SVG */
+    function renderPentagonRadarSVG(fiveMetrics) {
+      const cx = 190, cy = 155, maxR = 92;
+      const levels = [0.25, 0.5, 0.75, 1.0];
+      const getPoint = (idx, ratio) => {
+        const angle = (-Math.PI / 2) + (idx * 2 * Math.PI / 5);
+        return {
+          x: cx + maxR * ratio * Math.cos(angle),
+          y: cy + maxR * ratio * Math.sin(angle)
+        };
+      };
+
+      let gridPolygons = levels.map(lv => {
+        const pts = [0,1,2,3,4].map(i => {
+          const p = getPoint(i, lv);
+          return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+        }).join(' ');
+        return `<polygon points="${pts}" fill="none" stroke="rgba(191,192,192,0.22)" stroke-width="1"/>`;
+      }).join('');
+
+      let axisLines = [0,1,2,3,4].map(i => {
+        const p = getPoint(i, 1);
+        return `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="rgba(191,192,192,0.25)" stroke-width="1"/>`;
+      }).join('');
+
+      const dataPointsArr = fiveMetrics.map((m, i) => getPoint(i, Math.max(0.08, m.pct / 100)));
+      const dataPolygonPts = dataPointsArr.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+      const dotsHtml = dataPointsArr.map((p, i) => {
+        const val = fiveMetrics[i].pct;
+        const dotColor = val >= 80 ? '#00E676' : (val >= 60 ? '#FFD600' : '#C30D23');
+        return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="${dotColor}" stroke="#FFFFFF" stroke-width="1.5"/>`;
+      }).join('');
+
+      const labelsHtml = fiveMetrics.map((m, i) => {
+        const p = getPoint(i, 1.24);
+        let anchor = 'middle';
+        if (i === 1 || i === 2) anchor = 'start';
+        if (i === 3 || i === 4) anchor = 'end';
+        const dyOffset = i === 0 ? -6 : (i === 2 || i === 3 ? 10 : 4);
+        const valColor = m.pct >= 80 ? '#00E676' : (m.pct >= 60 ? '#FFD600' : '#FCA5A5');
+        return `
+          <text x="${p.x.toFixed(1)}" y="${(p.y + dyOffset).toFixed(1)}" text-anchor="${anchor}" fill="#FFFFFF" font-size="12" font-weight="700">${m.label}</text>
+          <text x="${p.x.toFixed(1)}" y="${(p.y + dyOffset + 15).toFixed(1)}" text-anchor="${anchor}" fill="${valColor}" font-size="12" font-weight="800" font-family="Chakra Petch, monospace">${m.pct}%</text>
+        `;
+      }).join('');
+
+      return `
+        <svg class="radar-svg" viewBox="0 0 380 310" xmlns="http://www.w3.org/2000/svg">
+          ${gridPolygons}
+          ${axisLines}
+          <polygon points="${dataPolygonPts}" fill="rgba(0, 229, 255, 0.24)" stroke="#00E5FF" stroke-width="2.5"/>
+          ${dotsHtml}
+          ${labelsHtml}
+        </svg>
+      `;
+    }
+
     /* 結算畫面渲染 */
     function renderResultScreen() {
       switchScreen(screenResult);
@@ -2507,11 +2608,16 @@
       certGradeEl.style.color = gradeColor;
       document.getElementById('certTimestamp').textContent = `完賽時間：${timestampStr}`;
 
-      // 計算四大臨床能力構面表現
+      // 計算五大臨床能力構面表現（含第5維度：臨床熟練度）
+      const avgSecPerQ = totalAnswered > 0 ? +(elapsedSec / totalAnswered).toFixed(1) : 60;
+      const proficiencyPct = computeProficiencyScore(avgSecPerQ, correctCount, totalAnswered);
+      document.getElementById('proficiencyDetailNote').textContent = `⏱ 平均每題作答時間：${avgSecPerQ} 秒（臨床熟練度評分：${proficiencyPct} 分）`;
+
       const domainGridContainer = document.getElementById('domainGridContainer');
       domainGridContainer.innerHTML = '';
       let weakDomains = [];
       let domainScoresSummary = [];
+      let fiveMetrics = [];
 
       CLINICAL_DOMAINS.forEach(domain => {
         const logs = sessionAnswerLogs.filter(l => l.domain === domain);
@@ -2519,6 +2625,7 @@
         const ok = logs.filter(l => l.isCorrect).length;
         const pct = total > 0 ? Math.round((ok / total) * 100) : 0;
 
+        fiveMetrics.push({ label: domain, subText: `${ok}/${total}題`, pct: pct });
         domainScoresSummary.push(`${domain}:${ok}/${total}(${pct}%)`);
         if (pct < 100) {
           weakDomains.push(`${domain}（${ok}/${total}題）`);
@@ -2542,18 +2649,43 @@
         domainGridContainer.appendChild(card);
       });
 
+      // 加入第 5 構面：臨床熟練度
+      fiveMetrics.push({ label: "臨床熟練度", subText: `均${avgSecPerQ}秒/題`, pct: proficiencyPct });
+      domainScoresSummary.push(`臨床熟練度:均${avgSecPerQ}秒(${proficiencyPct}%)`);
+      if (proficiencyPct < 70) {
+        weakDomains.push(`臨床熟練度（平均 ${avgSecPerQ} 秒/題）`);
+      }
+
+      const profColor = proficiencyPct >= 80 ? "var(--success-green)" : (proficiencyPct >= 60 ? "var(--warning-amber)" : "var(--reborn-red)");
+      const profCard = document.createElement('div');
+      profCard.className = 'domain-item-card';
+      profCard.style.gridColumn = '1 / -1';
+      profCard.innerHTML = `
+        <div class="domain-item-top">
+          <span>⚡ 臨床熟練度（平均 ${avgSecPerQ} 秒/題）</span>
+          <span style="color:${profColor}; font-family:'Chakra Petch', monospace;">${proficiencyPct} 分 (${proficiencyPct}%)</span>
+        </div>
+        <div class="domain-bar-track">
+          <div class="domain-bar-fill" style="width:${proficiencyPct}%; background:${profColor};"></div>
+        </div>
+      `;
+      domainGridContainer.appendChild(profCard);
+
+      // 渲染五邊形雷達圖
+      document.getElementById('pentagonRadarContainer').innerHTML = renderPentagonRadarSVG(fiveMetrics);
+
       // 臨床教學處方箋提示
       const weaknessBox = document.getElementById('weaknessPrescriptionBox');
       if (weakDomains.length === 0) {
         weaknessBox.style.background = "rgba(0, 230, 118, 0.08)";
         weaknessBox.style.borderColor = "rgba(0, 230, 118, 0.4)";
         weaknessBox.style.color = "#A7F3D0";
-        weaknessBox.innerHTML = "✅ <strong>全構面達標：</strong>四大臨床能力構面皆全數答對，具備獨立執行與排除 CRRT 臨床異常之能力！";
+        weaknessBox.innerHTML = "✅ <strong>五大構面全數優異：</strong>知識準確度與臨場反應熟練度皆達標，具備獨立執行與排除 CRRT 臨床異常之能力！";
       } else {
         weaknessBox.style.background = "rgba(255, 214, 0, 0.08)";
         weaknessBox.style.borderColor = "rgba(255, 214, 0, 0.4)";
         weaknessBox.style.color = "#FEF08A";
-        weaknessBox.innerHTML = `⚠️ <strong>臨床個別指導建議：</strong>本次測驗於 <strong>${weakDomains.join('、')}</strong> 尚有失分，建議搭配下方錯題解析或請臨床教師（Preceptor）進行床邊複習。`;
+        weaknessBox.innerHTML = `⚠️ <strong>臨床個別指導建議：</strong>本次測驗於 <strong>${weakDomains.join('、')}</strong> 尚有精進空間，建議搭配下方錯題解析或請臨床教師（Preceptor）進行床邊演練。`;
       }
 
       // 錯題回顧清單
@@ -2600,11 +2732,7 @@
       latestResultSnapshot = {
         ...recordObj,
         gradeEmoji,
-        domainBreakdown: CLINICAL_DOMAINS.map(d => {
-          const logs = sessionAnswerLogs.filter(l => l.domain === d);
-          const ok = logs.filter(l => l.isCorrect).length;
-          return { domain: d, ok, total: logs.length };
-        })
+        fiveMetrics: fiveMetrics
       };
 
       if (!isQuickDemoMode) {
@@ -2664,21 +2792,57 @@
       ctx.font = 'bold 30px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
       ctx.fillText(`考核結果：${snap.gradeEmoji} ${snap.grade}（最終生命值 ${snap.finalVitals}%）`, 56, 282);
 
-      // 四大構面清單
+      // 左側：五大臨床能力指標清單
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 19px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
-      ctx.fillText('四大臨床能力構面表現：', 56, 336);
+      ctx.font = 'bold 18px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.fillText('五大臨床能力指標評估：', 56, 326);
 
-      ctx.font = '18px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
-      snap.domainBreakdown.forEach((d, idx) => {
-        const col = idx % 2;
-        const row = Math.floor(idx / 2);
-        const x = 56 + col * 400;
-        const y = 374 + row * 38;
-        const pct = d.total > 0 ? Math.round((d.ok / d.total) * 100) : 0;
-        ctx.fillStyle = pct === 100 ? '#A7F3D0' : '#FEF08A';
-        ctx.fillText(`• ${d.domain}：${d.ok}/${d.total} (${pct}%)`, x, y);
+      ctx.font = '15.5px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      snap.fiveMetrics.forEach((m, idx) => {
+        const y = 356 + idx * 24;
+        ctx.fillStyle = m.pct >= 80 ? '#A7F3D0' : (m.pct >= 60 ? '#FEF08A' : '#FCA5A5');
+        ctx.fillText(`• ${m.label}（${m.subText}）：${m.pct}%`, 56, y);
       });
+
+      // 右側：五邊形雷達圖繪製
+      const rCx = 665, rCy = 350, rMax = 76;
+      const getRPt = (idx, ratio) => {
+        const ang = (-Math.PI / 2) + (idx * 2 * Math.PI / 5);
+        return { x: rCx + rMax * ratio * Math.cos(ang), y: rCy + rMax * ratio * Math.sin(ang) };
+      };
+      [0.5, 1.0].forEach(lv => {
+        ctx.beginPath();
+        [0,1,2,3,4].forEach(i => {
+          const p = getRPt(i, lv);
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.closePath();
+        ctx.strokeStyle = 'rgba(191,192,192,0.35)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+      ctx.beginPath();
+      snap.fiveMetrics.forEach((m, i) => {
+        const p = getRPt(i, Math.max(0.1, m.pct / 100));
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(0, 229, 255, 0.28)';
+      ctx.fill();
+      ctx.strokeStyle = '#00E5FF';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.font = 'bold 12px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      snap.fiveMetrics.forEach((m, i) => {
+        const p = getRPt(i, 1.26);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${m.label} ${m.pct}%`, p.x, p.y + 4);
+      });
+      ctx.textAlign = 'left';
 
       // 底部時間戳記與防偽浮水印
       ctx.strokeStyle = 'rgba(191,192,192,0.25)';
