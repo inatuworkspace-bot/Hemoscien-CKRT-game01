@@ -1243,7 +1243,7 @@
 
       <!-- 快速體驗模式說明 -->
       <div class="quick-mode-notice" id="quickModeNotice">
-        ⚡ <strong>目前為「快速體驗模式」</strong>：無需填寫醫院與員工編號即可直接模擬值班；若需列入醫院在職訓練考核紀錄，請切換回「院內在職教育考核」。
+        ⚡ <strong>目前為「快速體驗模式」</strong>：無需填寫醫院與員工編號即可直接模擬值班（若需列入醫院在職訓練考核紀錄，請切換回「院內在職教育考核」）。
       </div>
 
       <button class="btn-primary" id="btnGoStep1">▶ 接受挑戰！</button>
@@ -2787,25 +2787,25 @@
       ctx.fillText(`員工編號 / 姓名：${snap.empId} ｜ ${snap.name}`, 56, 188);
       ctx.fillText(`答對題數 / 耗時：${snap.correctCount} / ${snap.totalAnswered} 題（${snap.durationStr}）`, 56, 224);
 
-      // 成績等級大字
+      // 成績等級文字（將字體由 30px 調整為 21px，避免向右延伸覆蓋五邊形雷達圖）
       ctx.fillStyle = snap.finalVitals >= 80 ? '#00E676' : (snap.finalVitals >= 60 ? '#FFD600' : '#C30D23');
-      ctx.font = 'bold 30px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
-      ctx.fillText(`考核結果：${snap.gradeEmoji} ${snap.grade}（最終生命值 ${snap.finalVitals}%）`, 56, 282);
+      ctx.font = 'bold 21px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.fillText(`考核結果：${snap.gradeEmoji} ${snap.grade}（最終生命值 ${snap.finalVitals}%）`, 56, 274);
 
       // 左側：五大臨床能力指標清單
       ctx.fillStyle = '#FFFFFF';
       ctx.font = 'bold 18px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
-      ctx.fillText('五大臨床能力指標評估：', 56, 326);
+      ctx.fillText('五大臨床能力指標評估：', 56, 322);
 
       ctx.font = '15.5px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
       snap.fiveMetrics.forEach((m, idx) => {
-        const y = 356 + idx * 24;
+        const y = 352 + idx * 24;
         ctx.fillStyle = m.pct >= 80 ? '#A7F3D0' : (m.pct >= 60 ? '#FEF08A' : '#FCA5A5');
         ctx.fillText(`• ${m.label}（${m.subText}）：${m.pct}%`, 56, y);
       });
 
-      // 右側：五邊形雷達圖繪製
-      const rCx = 665, rCy = 350, rMax = 76;
+      // 右側：五邊形雷達圖繪製（微調右移與底部標籤左右對齊，確保文字不重疊）
+      const rCx = 685, rCy = 342, rMax = 72;
       const getRPt = (idx, ratio) => {
         const ang = (-Math.PI / 2) + (idx * 2 * Math.PI / 5);
         return { x: rCx + rMax * ratio * Math.cos(ang), y: rCy + rMax * ratio * Math.sin(ang) };
@@ -2835,12 +2835,31 @@
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      ctx.font = 'bold 12px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.font = 'bold 11.5px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
       snap.fiveMetrics.forEach((m, i) => {
-        const p = getRPt(i, 1.26);
+        const p = getRPt(i, 1.24);
         ctx.fillStyle = '#FFFFFF';
-        ctx.textAlign = 'center';
-        ctx.fillText(`${m.label} ${m.pct}%`, p.x, p.y + 4);
+        let offsetX = 0;
+        let offsetY = 4;
+        if (i === 0) {
+          ctx.textAlign = 'center';
+          offsetY = -4;
+        } else if (i === 1) {
+          ctx.textAlign = 'left';
+          offsetX = -12;
+        } else if (i === 2) {
+          ctx.textAlign = 'left';
+          offsetX = -14;
+          offsetY = 12;
+        } else if (i === 3) {
+          ctx.textAlign = 'right';
+          offsetX = 14;
+          offsetY = 12;
+        } else if (i === 4) {
+          ctx.textAlign = 'right';
+          offsetX = 12;
+        }
+        ctx.fillText(`${m.label} ${m.pct}%`, p.x + offsetX, p.y + offsetY);
       });
       ctx.textAlign = 'left';
 
