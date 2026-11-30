@@ -1201,7 +1201,7 @@
 
     <!-- 畫面 1: 首頁與考前報到 -->
     <div class="screen-card active" id="screenHome">
-      <h1 class="hero-title">《CRRT急診室：拆彈專家就是你！》</h1>
+      <h1 class="hero-title">《CKRT急診室：拆彈專家就是你！》</h1>
       <p class="hero-subtitle">透析原理 × 警報排除，你能完成本次值班嗎？</p>
       <div class="hero-tags">判斷 ． 設定 ． 排除 ． 守護</div>
 
@@ -1353,7 +1353,7 @@
       <div class="result-hero-header">
         <div class="result-status-symbol" id="resSymbol">🟢</div>
         <h2 class="result-grade-title" id="resGradeTitle">Excellent</h2>
-        <div class="result-vital-score" id="resVitalScore">你的CRRT值班結果：最終生命值 100%</div>
+        <div class="result-vital-score" id="resVitalScore">你的CKRT值班結果：最終生命值 100%</div>
         <div class="result-reward-notice" id="resRewardNotice" style="display: none;">
           🎁 結果為 🟢Excellent 者，可獲得精美小禮(實體教育訓練限定)
         </div>
@@ -1365,7 +1365,7 @@
         <div class="cert-top-bar">
           <div class="cert-badge-title">
             <span style="display:inline-block;width:10px;height:10px;background:var(--reborn-red);"></span>
-            <span>英禾美生醫｜CRRT 臨床教育訓練考核憑證</span>
+            <span>英禾美生醫｜CKRT 臨床教育訓練考核憑證</span>
           </div>
           <span class="cert-attempt-pill" id="certAttemptBadge">第 1 次作答</span>
         </div>
@@ -1674,7 +1674,7 @@
         domain: "CKRT原理適應症",
         type: 'choice',
         alarm: false,
-        prompt: "CRRT主要適合哪一類患者？",
+        prompt: "CKRT主要適合哪一類患者？",
         options: [
           { key: "A", text: "體重大於60公斤的患者" },
           { key: "B", text: "血流動力學不穩定的重症患者" },
@@ -1684,24 +1684,24 @@
         answer: "B",
         correctSummary: "B. 血流動力學不穩定的重症患者",
         feedbackCorrect: "正確！B. 連續性緩慢移除水分與溶質，對血流動力學的影響較小。",
-        feedbackWrong: "回答錯誤。正解為 B。CRRT 最核心的適應症是血流動力學不穩定、無法耐受間歇性透析（IHD）血壓劇烈波動的重症病患。"
+        feedbackWrong: "回答錯誤。正解為 B。CKRT 最核心的適應症是血流動力學不穩定、無法耐受間歇性透析（IHD）血壓劇烈波動的重症病患。"
       },
       {
         id: 18,
         domain: "CKRT原理適應症",
         type: 'choice',
         alarm: false,
-        prompt: "CRRT與IHD最大的治療差異之一？",
+        prompt: "CKRT與IHD最大的治療差異之一？",
         options: [
-          { key: "A", text: "CRRT是連續進行，對血流動力學影響相對較小" },
-          { key: "B", text: "CRRT設定的血液流速相較IHD更快" },
-          { key: "C", text: "CRRT完全不需要抗凝" },
-          { key: "D", text: "IHD清除中分子效果較CRRT更佳" }
+          { key: "A", text: "CKRT是連續進行，對血流動力學影響相對較小" },
+          { key: "B", text: "CKRT設定的血液流速相較IHD更快" },
+          { key: "C", text: "CKRT完全不需要抗凝" },
+          { key: "D", text: "IHD清除中分子效果較CKRT更佳" }
         ],
         answer: "A",
-        correctSummary: "A. CRRT是連續進行，對血流動力學影響相對較小",
-        feedbackCorrect: "正確！A. CRRT是24小時連續進行，對血流動力學影響相對較小。",
-        feedbackWrong: "回答錯誤。正解為 A。IHD 通常在 4 小時內快速脫水，而 CRRT 則是長時間連續進行，對重症患者血流動力學影響較小。"
+        correctSummary: "A. CKRT是連續進行，對血流動力學影響相對較小",
+        feedbackCorrect: "正確！A. CKRT是24小時連續進行，對血流動力學影響相對較小。",
+        feedbackWrong: "回答錯誤。正解為 A。IHD 通常在 4 小時內快速脫水，而 CKRT 則是長時間連續進行，對重症患者血流動力學影響較小。"
       },
       {
         id: 19,
@@ -2555,7 +2555,7 @@
       const resVitalScore = document.getElementById('resVitalScore');
       const resRewardNotice = document.getElementById('resRewardNotice');
 
-      resVitalScore.textContent = `你的CRRT值班結果：最終生命值 ${currentVitals}%`;
+      resVitalScore.textContent = `你的CKRT值班結果：最終生命值 ${currentVitals}%`;
 
       let gradeName = "";
       let gradeEmoji = "";
@@ -2680,7 +2680,7 @@
         weaknessBox.style.background = "rgba(0, 230, 118, 0.08)";
         weaknessBox.style.borderColor = "rgba(0, 230, 118, 0.4)";
         weaknessBox.style.color = "#A7F3D0";
-        weaknessBox.innerHTML = "✅ <strong>五大構面全數優異：</strong>知識準確度與臨場反應熟練度皆達標，具備獨立執行與排除 CRRT 臨床異常之能力！";
+        weaknessBox.innerHTML = "✅ <strong>五大構面全數優異：</strong>知識準確度與臨場反應熟練度皆達標，具備獨立執行與排除 CKRT 臨床異常之能力！";
       } else {
         weaknessBox.style.background = "rgba(255, 214, 0, 0.08)";
         weaknessBox.style.borderColor = "rgba(255, 214, 0, 0.4)";
@@ -2765,7 +2765,7 @@
       // 標題
       ctx.fillStyle = '#FFFFFF';
       ctx.font = 'bold 26px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
-      ctx.fillText('英禾美生醫｜CRRT 臨床教育訓練考核憑證', 56, 86);
+      ctx.fillText('英禾美生醫｜CKRT 臨床教育訓練考核憑證', 56, 86);
 
       // 作答次數標籤
       ctx.fillStyle = '#00E5FF';
@@ -2878,7 +2878,7 @@
       // 觸發下載
       const link = document.createElement('a');
       const safeName = snap.isDemo ? 'Demo' : `${snap.empId}_${snap.name}`;
-      link.download = `CRRT考核憑證_${safeName}.png`;
+      link.download = `CKRT考核憑證_${safeName}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
     });
@@ -2999,7 +2999,7 @@
       const a = document.createElement('a');
       const todayStr = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `英禾美CRRT在職訓練考核清冊_${todayStr}.csv`;
+      a.download = `英禾美CKRT在職訓練考核清冊_${todayStr}.csv`;
       a.click();
       URL.revokeObjectURL(url);
 
